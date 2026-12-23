@@ -85,9 +85,13 @@ aside{flex:0 0 var(--panel);min-width:0;background:white;display:flex;flex-direc
 #panel .heading+h3,#panel h3+.fields,#panel h3+.row,#panel h3+.stack{margin-top:12px}
 #panel .row>button:not(.icon,.link),.dialog-foot button{flex:1}
 #panel .row>button{padding-inline:8px}
-.side-foot{padding:15px var(--gap) 17px;border-top:1px solid var(--line)}
-#catalog{position:relative;min-height:44px;font-size:14px;border-radius:10px}
-#catalog kbd{position:absolute;right:13px;color:white;background:#ffffff16;border-color:#ffffff36;font-weight:500}
+.side-foot{display:flex;gap:8px;padding:15px var(--gap) 17px;border-top:1px solid var(--line)}
+.side-foot button{min-height:44px;font-size:13px;border-radius:10px;padding-inline:8px;flex:1}
+#catalog{flex:1.26}
+#addOutlet svg,#outlet svg,.tile.outlet{color:#95511f}
+#addOutlet:hover,#outlet:hover{background:#fff5e8;border-color:#d6b493}
+#outlet{white-space:normal}
+#outlet .count{margin-left:auto;white-space:nowrap;flex-shrink:0}
 .overview{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 14px 18px;background:linear-gradient(115deg,#edf6f1,#e7f2ed);border:1px solid #d7e9e0;border-radius:14px;gap:5px}
 .overview strong{display:block;letter-spacing:-1.6px;font-size:32px;font-weight:620;line-height:1.16;color:#143f38;overflow-wrap:anywhere}
 .overview strong span{font-size:21px;letter-spacing:-.75px}
@@ -125,6 +129,9 @@ aside{flex:0 0 var(--panel);min-width:0;background:white;display:flex;flex-direc
 .preview .badge svg{width:14px}
 .focus-info,.notice,.note{border-radius:10px;font-size:12.5px;line-height:1.55;padding:11px 13px;background:#eaf5ee;color:#2d6254;margin:11px 0}
 .notice{color:#8e421d;background:#fff0e3;overflow-wrap:anywhere}
+#panel .outlet-alert{display:flex;justify-content:start;white-space:normal;text-align:left;width:100%;border:1px solid #f1d2b7;padding:8px 10px}
+#panel .outlet-alert:hover{background:#ffead8;border-color:#d6a781}
+#panel .outlet-alert svg:last-child{margin-left:auto}
 .note{background:var(--faint);color:var(--sub)}
 .focus-info .heading{gap:5px}
 .focus-info strong{overflow-wrap:anywhere}
@@ -159,7 +166,7 @@ input[type=checkbox]{width:16px;height:16px;margin:0}
 .chips button.active{font-weight:600;background:#126e60;color:white}
 #panel .chips{margin:12px 0 16px}
 #panel .chips button{font-size:11.5px;padding:5px 9px}
-#panel .object-header{font-size:12px;color:var(--sub);margin:14px 0 4px;display:flex;align-items:center;justify-content:space-between}
+#panel .object-header{font-size:12px;color:var(--sub);margin:14px 0 4px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
 .object-row,.draft{display:flex;align-items:center;border-bottom:1px solid #eff2f0;gap:0}
 .object-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 #panel .object-tools .row button{font-size:12px;gap:5px;padding-inline:5px}
@@ -285,7 +292,35 @@ dialog .primary{min-height:42px}
 #library{width:788px;padding-bottom:0}
 #library[open]{display:flex;flex-direction:column;max-height:min(850px,93dvh)}
 #destination{margin-top:4px;font-size:13px}
+.outlet-card{display:flex;align-items:center;justify-content:center;min-height:84px;border-radius:12px;background:linear-gradient(125deg,#ede8de,#f4f1ed);margin:14px 0}
+.plate{display:inline-flex;align-items:center;gap:6px;border-radius:7px;box-shadow:0 1px 0 #fff8 inset,0 1px 2px #3a2a192b,0 4px 8px #3a2a1917;padding:7px}
+.plate i{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:50%;width:32px;height:32px;border:1px solid #0002;box-shadow:0 2px 3px #0002 inset,0 1px 0 #fff4}
+.plate i:before,.plate i:after{content:"";width:4px;height:4px;border-radius:50%;background:#242423;box-shadow:0 1px 0 #fff8}
+.outlet-settings,.outlet-actions{display:grid;gap:12px;margin:12px 0}
+.outlet-settings .field+.segments{margin-top:-6px}
+.outlet-settings .segments button{font-size:13px}
+.outlet-settings .segments button.active{color:var(--deep);outline:1px solid #8cc6b9}
+.outlet-tints{display:flex;gap:6px}
+.outlet-tints button{padding-inline:4px;min-width:0;flex:1;white-space:normal;font-size:12px;gap:4px}
+.outlet-tints i{width:13px;height:13px;border-radius:50%;border:1px solid #0002;flex-shrink:0}
+.outlet-actions{gap:7px}
+.outlet-actions button{white-space:normal}
+.outlet-controls{min-width:0;border:0;padding:0;margin:0}
+.outlet-controls:disabled{opacity:.62;pointer-events:none}
+.outlet-controls+section .fields{align-items:end}
+.tile.outlet{background:#fff2df}
+.object-name .tile.obstructed{background:#fbe6db;color:#a23a20}
+.object-name small.obstructed{color:#98401d}
+#filters [data-filter=Outlets]{grid-column:span 2}
 #categories{margin:14px 0}
+#categories [data-category=Nordic]:not(.active){border-color:#e3ceb5;color:#79522c;background:#fbf4e9}
+#categories [data-category=Nordic]:not(.active):hover{background:#f4e5cf}
+#library.swapping .dialog-foot{display:none}
+#library.swapping .preview.current{border-color:var(--green);background:#e8f4ee}
+#library.swapping .preview.current .badge{opacity:1;color:#fff;background:var(--green)}
+#swapFurniture{width:100%;margin-top:10px;background:var(--faint)}
+#swapFurniture:hover{background:var(--mint)}
+#resetColour{min-height:20px;font-size:12px}
 #grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:10px;overflow-y:auto;min-height:82px;padding:1px 2px 16px}
 #library>:not(#grid){flex-shrink:0}
 #grid .empty{grid-column:1/-1}
@@ -376,7 +411,7 @@ dialog .primary{min-height:42px}
  #status{font-size:11px;gap:4px}
  .history button.icon{width:31px;height:34px}.history{gap:0}
  .file-actions button,.file-actions .primary,.file-actions .bare{margin:0;gap:5px;min-height:35px;padding:6px 9px}
- .file-actions span[data-icon=down],.file-actions .format,#collapse,#catalog kbd{display:none}
+ .file-actions span[data-icon=down],.file-actions .format,#collapse{display:none}
  main{flex-direction:column-reverse}
  aside{width:100%;flex:0 0 min(41%,360px);min-height:0;border:0;border-top:1px solid var(--line);box-shadow:0 -4px 20px #1f412c06}
  aside.big{flex-basis:min(66%,560px)}
@@ -393,7 +428,7 @@ dialog .primary{min-height:42px}
  #panel .object-tools button#import{grid-area:1/3;width:40px;padding:0}
  #multi span,#import span{display:none}
  .side-foot{padding:9px 16px max(9px,env(safe-area-inset-bottom))}
- #catalog{min-height:39px}
+ .side-foot button{min-height:39px}
  .overview{padding:10px 15px}.mini{width:75px;height:75px}.overview strong{font-size:28px}.overview small{margin:2px 0}
  .rooms-title{margin:12px 0 4px}.room{min-height:48px;padding-block:6px}
  #topBar .cluster button.icon{width:34px}
@@ -430,6 +465,8 @@ dialog .primary{min-height:42px}
  #percent{min-width:46px;padding-inline:0}
  .cluster{gap:1px}
  #hint>span:nth-child(n+2){display:none}
+ #categories{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+ #categories button{flex-shrink:0}
 }
 @media(max-width:375px){
  .brand,#titleEdit svg,#leftView,#rightView,#navigator>.divider:first-of-type,#modes svg{display:none}
@@ -477,6 +514,9 @@ dialog .primary{min-height:42px}
  .row.actions,.actions,.swatches,.dialog-foot{flex-wrap:wrap}
  .stack button{padding:4px;font-size:12px}
  .stack svg{display:none}
+ .side-foot{gap:5px}.side-foot button,.outlet-tints button{padding-inline:3px;font-size:11px;gap:3px}
+ .side-foot button{flex:1!important}
+ .outlet-tints i{display:none}
 }
 @media(max-height:510px){
  #library[open]{display:block;overflow:auto}
@@ -522,7 +562,10 @@ dialog .primary{min-height:42px}
    <button id="build" data-tab="build"><span data-icon="wall"></span><span data-en="Build">Чертёж</span></button>
   </nav>
   <div id="panel"></div>
-  <div class="side-foot" id="sideFoot"><button id="catalog" class="primary wide"><span data-icon="plus"></span><span data-en="Add furniture">Добавить мебель</span><kbd>A</kbd></button></div>
+  <div class="side-foot" id="sideFoot">
+   <button id="catalog" class="primary" title="Добавить мебель (A)" data-en-title="Add furniture (A)"><span data-icon="plus"></span><span data-en="Furniture">Мебель</span></button>
+   <button id="addOutlet" title="Добавить розетку (E)" data-en-title="Add outlet (E)"><span data-icon="outlet"></span><span data-en="Outlet">Розетка</span></button>
+  </div>
  </aside>
  <div id="stage">
   <canvas id="scene" tabindex="0" aria-label="Интерактивная модель квартиры. Нажмите «?», чтобы открыть список горячих клавиш." data-en-aria-label="Interactive apartment model. Press the question mark key for shortcuts."></canvas>
@@ -652,6 +695,8 @@ const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext
 const paths={folder:'M2 6h8l2 3h10v11H2z M2 6v-2h8l2 2h8v3',save:'M4 3h13l4 4v14H3V3z M8 3v6h8V3M7 21v-8h10v8',image:'M3 3h18v18H3z M3 18l6-6 4 4 3-3 5 5 M16 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',plan:'M3 3h18v18H3zM11 3v8H3m8 5v5m4-10h6',cube:'M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5 12 13l10-5.5M12 13v10',undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',minus:'M5 12h14',plus:'M5 12h14M12 5v14',fit:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5'};
 Object.assign(paths,{
  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-5.8 5-5.8 15 0 20 5.8-5 5.8-15 0-20Z',
+ swap:'M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4',
+ outlet:'M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3ZM18.5 12a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM9.5 11.6v.8m5-0.8v.8',
  redo:'M15 5l6 6-6 6M21 11H10q-7 0-7 8',
  pencil:'m15 5 4 4M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15z',
  checkCircle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
@@ -732,6 +777,78 @@ $('language').onchange=e=>{
 // Fixed text for generated controls. English keys also keep stored identifiers
 // and built-in names compatible with projects saved in previous versions.
 const translations={
+ 'Outlet':'Розетка',
+ 'Outlets':'Розетки',
+ 'Power outlet':'Электрическая розетка',
+ 'Add outlet':'Добавить розетку',
+ 'Place outlets':'Расставить розетки',
+ 'More outlets':'Добавить ещё',
+ 'Move to another wall':'На другую стену',
+ 'Swap wall side':'На другую сторону',
+ 'Outlet markers in 3D':'Метки розеток в 3D',
+ 'Outlet heights':'Высоты розеток',
+ 'Sockets per plate':'Гнёзд в блоке',
+ 'Height to centre (mm)':'Высота до центра от пола (мм)',
+ 'Outlet centre':'Центр розетки',
+ 'From wall start (mm)':'От начала стены (мм)',
+ 'From wall end (mm)':'От конца стены (мм)',
+ 'Keep placing outlets':'Расставить несколько подряд',
+ 'Select a wall on the plan':'Укажите стену на плане',
+ 'Click a wall near the side you want.':'Нажмите на стену со стороны нужной комнаты.',
+ 'Draw a wall first, then place an outlet on it.':'Сначала начертите стену, затем добавьте на неё розетку.',
+ 'Choose a solid section of a wall.':'Выберите участок стены без проёмов.',
+ 'This plate does not fit on this wall.':'Для такого блока на стене мало места.',
+ 'This position is occupied by another outlet.':'Здесь уже есть розетка.',
+ 'The outlet would be outside the wall. Change its height.':'Розетка выходит за пределы стены. Измените высоту.',
+ 'Move the outlet before cutting an opening here.':'Сначала перенесите розетку с места будущего проёма.',
+ 'No space for another outlet on this side.':'На этой стороне стены нет места для ещё одной розетки.',
+ 'Invalid outlet or wall reference.':'Не удалось определить положение розетки или её стену.',
+ 'Unlock the outlets on this wall first.':'Сначала разблокируйте розетки на этой стене.',
+ 'Drag along the wall or enter an exact distance.':'Тяните розетку вдоль стены или укажите точное расстояние.',
+ 'The outlets must fit within the wall.':'Розетки должны оставаться в пределах стены.',
+ 'Move outlets off the detected walls before detecting again.':'Перед повторным распознаванием перенесите розетки с распознанных стен.',
+ 'The outlets would overlap or extend past a wall at this scale.':'При таком масштабе розетки наложатся друг на друга или выйдут за границы стены.',
+ 'Plate colour':'Цвет рамки',
+ 'White':'Белый',
+ 'Sand':'Песочный',
+ 'Graphite':'Графит',
+ 'Start':'Начало',
+ 'End':'Конец',
+ 'R to swap sides':'R — другая сторона',
+ 'Plan view':'Показать на плане',
+ 'Draw a wall':'Начертить стену',
+ 'Hidden by furniture':'За мебелью',
+ 'May cover an outlet':'Может закрыть розетку',
+ 'May cover several outlets':'Может закрыть розетки',
+ 'Nordic':'Сканди',
+ 'Linen sofa':'Льняной диван',
+ 'Oak lounge chair':'Кресло из дуба',
+ 'Spindle chair':'Стул с реечной спинкой',
+ 'Daybed':'Кушетка с валиком',
+ 'Slatted bench':'Реечная скамья',
+ 'Counter stool':'Барный стул',
+ 'Oval dining table':'Овальный стол',
+ 'Trestle desk':'Стол на козлах',
+ 'Pedestal table':'Столик на одной ножке',
+ 'Nesting tables':'Парные столики',
+ 'Hall console':'Узкая консоль',
+ 'Plinth coffee table':'Каменный столик',
+ 'Oak platform bed':'Кровать из дуба',
+ 'Open nightstand':'Открытая тумба',
+ 'Dressing table':'Туалетный столик',
+ 'Fluted sideboard':'Реечный комод',
+ 'Open shelving':'Открытый стеллаж',
+ 'Cube storage':'Стеллаж с корзинами',
+ 'Sliding wardrobe':'Шкаф-купе',
+ 'Clothes rack':'Вешалка для одежды',
+ 'Tripod lamp':'Торшер на треноге',
+ 'Dome lamp':'Лампа с куполом',
+ 'Stoneware vase':'Керамическая ваза',
+ 'Striped wool rug':'Шерстяной ковёр',
+ 'Furniture library':'Каталог мебели',
+ 'Replace':'Заменить',
+ 'Replace item':'Заменить предмет',
+ 'Original colour':'Исходный цвет',
  'My apartment':'Моя квартира',
  'Untitled apartment':'Без названия',
  'Wall':'Стена',
@@ -1067,7 +1184,7 @@ function action(id,fn){
 const clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),rad=Math.PI/180,round=Math.round;
 const clean=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const defaults=()=>({name:'Untitled apartment',height:3100,scale:0,reference:null,image:'',parts:[],assets:[],measures:[]});
-const labels={wall:'Wall',floor:'Floor',window:'Window',door:'Doorway',box:'Block',mesh:'Model'};
+const labels={wall:'Wall',floor:'Floor',window:'Window',door:'Doorway',box:'Block',mesh:'Model',outlet:'Outlet'};
 // Translate built-in names for display only. Preserve JSON names, file names
 // and user-defined labels when the interface language changes.
 const sampleNames={
@@ -1134,8 +1251,9 @@ const hex=n=>'#'+n.toString(16).padStart(6,'0').slice(-6);
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const furniture=p=>p.type==='box'||p.type==='mesh';
 const isLoose=p=>furniture(p)&&!p.kind;
-const level=p=>p.type==='floor'?0:furniture(p)?2:1;
-const visible=p=>!p.hidden&&(p.kind?!project.hideFixtures:!isLoose(p)||!project.hideFurniture);
+const outlet=p=>p?.type==='outlet';
+const level=p=>p.type==='floor'?0:furniture(p)?2:outlet(p)?3:1;
+const visible=p=>!p.hidden&&(outlet(p)?!project.hideOutlets&&!outletWall(p)?.hidden:p.kind?!project.hideFixtures:!isLoose(p)||!project.hideFurniture);
 const locked=p=>!!p.locked||!!p.base;
 function part(type,x,z,w,d,h,y=0,name=type){return{type,x,z,w,d,h,y,name,angle:0}}
 
@@ -1144,16 +1262,45 @@ let tab='overview',focused=null,labelsOn=false,showMeasures=true,showGaps=false,
 let W=0,H=0,zoom=1,fitZoom=1,ox=0,oy=0,yaw=-.365,pitch=.97,drag=null,ghost=null,ids=null,frame=0;
 let guides=[],spaceDown=false,objectQuery='',objectFilter='All',catalogFilter='All';
 let wallThickness=120,openingWidth={door:900,window:1400},wallMethod='line',continuous=false;
+let outletSettings={sockets:1,height:300,colour:0xf9f8f2},repeatOutlets=false,relocating=-1;
+let showOutletPins=true,showOutletHeights=false;
 let undoStack=[],redoStack=[],pendingEdit=null,batch=null;
 let listScroll=0,infoOpen=false;
 const measureMode=()=>mode==='measure';
 const drawing=()=>['wall','door','window','floor'].includes(mode);
-const editingPlan=()=>drawing()||measureMode()||mode==='scale';
+const editingPlan=()=>drawing()||measureMode()||mode==='scale'||mode==='outlet';
 const current=()=>project.parts[selected];
 const designNames=['kitchen','bed','door','bath','storage'];
 const tileColours=['gold','coral','moss','blue','lilac'];
 // Nominal sizes are overall dimensions, in mm. Each item scales in its own local frame.
+const nordic={
+ linenSofa:['Linen sofa',2160,870,780,0xdacdb9],
+ oakChair:['Oak lounge chair',728,790,785,0x93a699],
+ ovalTable:['Oval dining table',1810,900,750,0xd4ae7d],
+ fluted:['Fluted sideboard',1620,410,755,0xcda879],
+ daybed:['Daybed',1940,820,650,0xb2b9ae],
+ nesting:['Nesting tables',1010,640,440,0xdab889],
+ spindle:['Spindle chair',465,485,840,0x435854],
+ tripod:['Tripod lamp',520,520,1550,0xede0c7],
+ platform:['Oak platform bed',1820,2140,895,0x8ca39d],
+ openNight:['Open nightstand',445,390,515,0xd6b787],
+ vanity:['Dressing table',1000,480,1320,0xe4caa2],
+ dome:['Dome lamp',320,320,380,0xb97156],
+ trestle:['Trestle desk',1400,680,745,0xdab887],
+ shelves:['Open shelving',1190,350,1580,0xcfa77a],
+ cubes:['Cube storage',1320,360,715,0xe6d9c4],
+ plinth:['Plinth coffee table',1000,640,350,0xcec1a8],
+ slats:['Slatted bench',1280,380,450,0xd8b483],
+ counterStool:['Counter stool',420,420,690,0xdab477],
+ pedestal:['Pedestal table',510,510,510,0x9ca99b],
+ slimConsole:['Hall console',1090,295,800,0xc6a37c],
+ sliding:['Sliding wardrobe',1740,620,2160,0xe7ded0],
+ rail:['Clothes rack',1050,435,1650,0x484b47],
+ vase:['Stoneware vase',245,245,365,0xc58969],
+ wool:['Striped wool rug',2280,1600,14,0xeae0cd]
+};
 const library={
+ ...nordic,
  bed:['Channel bed',1720,2160,1190,0x898891],
  night:['Bedside table',405,390,515,0xbb9069],
  lamp:['Bedside lamp',240,240,350,0xf2d6a5],
@@ -1185,11 +1332,12 @@ const fixtures={
  bath:['Bathtub',1700,750,560],sink:['Washbasin',450,490,900],wc:['Toilet',695,390,780]
 };
 const categories={
- Seating:['sofa','armchair','corner','chair','bench','stool','ottoman'],
- Tables:['table','longTable','coffee','desk'],
- Bedroom:['bed','single','night','wardrobe','dresser'],
- Storage:['bookcase','sideboard','console','wardrobe','dresser'],
- Decor:['rug','plant','lamp','floorLamp','mirror','television'],
+ Nordic:Object.keys(nordic),
+ Seating:['sofa','armchair','corner','chair','bench','stool','ottoman','linenSofa','oakChair','spindle','daybed','slats','counterStool'],
+ Tables:['table','longTable','coffee','desk','ovalTable','nesting','trestle','pedestal','slimConsole','plinth','vanity'],
+ Bedroom:['bed','single','night','wardrobe','dresser','platform','openNight','daybed','vanity','rail','sliding'],
+ Storage:['bookcase','sideboard','console','wardrobe','dresser','fluted','shelves','cubes','sliding','rail','slimConsole','openNight'],
+ Decor:['rug','plant','lamp','floorLamp','mirror','television','vase','wool','tripod','dome'],
  Fixtures:Object.keys(fixtures)
 };
 const catalogKeys=[...new Set(Object.values(categories).flat())];
@@ -1197,6 +1345,14 @@ const otherNames={sofa:'couch loveseat',corner:'sectional couch l sofa',longTabl
 // Search both languages regardless of the interface setting. Russian users
 // frequently type е for ё, including in words like ковёр.
 const aliases={
+ linenSofa:'couch three seat диван ткань трехместный',oakChair:'timber armchair кресло дерево',spindle:'wood dining chair стул обеденный спинка',
+ daybed:'sofa chaise bed тахта диван кровать',slats:'hall bench обувница скамейка прихожая',counterStool:'bar chair табурет высокий стул',
+ ovalTable:'long table обеденный стол овальный кухня',trestle:'work table письменный рабочий стол',pedestal:'side table приставной круглый столик',
+ nesting:'coffee table side round журнальный столик пара круглый',slimConsole:'entry table прихожая стол консоль',plinth:'stone low table журнальный стол низкий камень',
+ platform:'double bed oak двуспальная кровать дерево',openNight:'bedside table тумбочка прикроватная',vanity:'vanity mirror desk зеркало стол макияж',
+ fluted:'credenza cabinet шкаф тумба под тв',shelves:'shelf bookcase книжный полка полки',cubes:'cabinet bins полки корзины ящик',
+ sliding:'closet гардероб шкаф купе',rail:'hanger garment rail гардероб рейл стойка',tripod:'floor lamp светильник свет лампа',
+ dome:'light table lamp ночник настольная светильник',vase:'ceramic pot цветы',wool:'carpet коврик ковер полосы',
  sofa:'софа диван',corner:'угловой диван',longTable:'кухонный прямоугольный стол',armchair:'кресло',chair:'стул',
  console:'тумбочка телевизор тв',television:'тв экран',fridge:'холодильник морозильник',wc:'туалет санузел',
  kitchen:'кухня мойка плита шкаф столешница',dresser:'ящики',plant:'цветок дерево',single:'матрас кровать',
@@ -1209,11 +1365,12 @@ const searchText=text=>text.trim().toLowerCase().replace(/ё/g,'е');
 const catalogTerms=new Map(catalogKeys.map(key=>{
  const name=(library[key]||fixtures[key])[0];
  const tags=Object.keys(categories).filter(k=>categories[k].includes(key));
- return [key,searchText([name,translations[name],key,otherNames[key],aliases[key],...tags,...tags.map(k=>translations[k])].join(' '))]
+ const style=nordic[key]?'scandinavian minimal minimalism скандинавский минимализм':'';
+ return [key,searchText([name,translations[name],key,otherNames[key],aliases[key],style,...tags,...tags.map(k=>translations[k])].join(' '))]
 }));
-function matchesPart(p,q){
+function matchesPart(p,q,extra=''){
  const type=labels[p.type];
- const terms=searchText([p.name,partName(p),p.model,p.kind,type,translations[type],catalogTerms.get(p.model||p.kind)].join(' '));
+ const terms=searchText([p.name,partName(p),p.model,p.kind,type,translations[type],catalogTerms.get(p.model||p.kind),extra].join(' '));
  return q.split(/\s+/).every(word=>terms.includes(word))
 }
 function catalogPiece(key,x=0,z=0){
@@ -1273,7 +1430,253 @@ function furnitureGeometry(p,tr,emit,preview){
  function books(x,y,z,n){
   for(let i=0;i<n;i++)box(x+i*44,y,z,39,145+i%3*24,145,[0x928462,0x688177,0xeddfb8,0xa35b43][i%4])
  }
+ // Horizontal cylinders for rails, bolsters and the circular vanity mirror.
+ function cylinder(x,y,z,r,len,col,alongX=false){
+  const steps=low?10:32;
+  const at=(a,q,radius=r)=>{
+   const u=radius*Math.cos(a),v=radius*Math.sin(a);
+   return alongX?pt(x+q,y+u,z+v):pt(x+u,y+v,z+q)
+  };
+  const l=len/2,back=at(0,-l,0),front=at(0,l,0);
+  for(let i=0;i<steps;i++){
+   const a=2*Math.PI*i/steps,b=2*Math.PI*(i+1)/steps;
+   const A=at(a,-l),B=at(b,-l),C=at(b,l),D=at(a,l);
+   emit(A,B,C,col);emit(A,C,D,col);emit(back,B,A,col);emit(front,D,C,col)
+  }
+ }
+ const ash=0xdbb887,ink=0x424947,cream=0xeee4d3,clay=0xb36a50,sage=0x84978b;
+ const both=[-1,1];
+ const disc=(x,y,z,diameter,height,col,edge=6)=>box(x,y,z,diameter,height,diameter,col,diameter/2,edge,{steps:9});
  switch(p.model){
+ case 'linenSofa':
+  legs(969,340,153,54,ash,21);
+  box(0,126,0,w-32,68,d-44,ash,32,8);
+  box(0,179,0,w-30,102,d-22,shade(t,-23),60,24);
+  box(0,255,339,w-108,401,178,shade(t,-12),64,40);
+  for(const s of both)box(s*1010,194,0,140,423,d,t,67,48);
+  for(let i=-1;i<=1;i++){
+   box(i*627,273,-79,622,163,698,t,58,50);
+   box(i*627,411,133,619,369,221,shade(t,12),95,64,{dz:83})
+  }
+  for(const s of both)box(s*764,428,-49,283,281,149,s===1?clay:sage,58,53,{dz:45,rot:s*.29});
+  break;
+ case 'oakChair':
+  for(const s of both){
+   post(s*331,0,-332,38,53,563,ash,-s*9,108);
+   post(s*331,0,349,38,54,563,ash,-s*9,-128);
+   box(s*324,547,-19,80,40,667,ash,34,11);
+   box(s*305,244,-12,49,74,710,ash,13,6);
+   post(s*260,248,172,40,40,485,ash,0,162)
+  }
+  box(0,257,-12,630,58,688,shade(ash,-17),18);
+  box(0,300,-59,601,142,672,t,65,57);
+  box(0,409,204,584,376,180,shade(t,7),74,48,{dz:116});
+  break;
+ case 'spindle':
+  legs(175,186,435,35,t,36);
+  box(0,412,-10,w,52,465,ash,172,17,{steps:5});
+  for(let i=-3;i<=3;i++){
+   const z=174-6*i*i;
+   post(54*i,433,z,i%3?16:23,19,364,t,i*11,44)
+  }
+  box(0,772,210,w,68,65,t,28,12);
+  break;
+ case 'daybed':
+  legs(846,319,204,62,ash,12);
+  box(0,182,0,w,74,d,ash,33,12);
+  box(0,250,0,w-18,166,d-16,t,73,53);
+  box(0,335,0,w-12,9,d-9,shade(t,-20),72,3);
+  cylinder(-788,532,0,118,760,shade(t,10));
+  for(const s of both)cylinder(-788,532,s*359,118,12,shade(t,-31));
+  box(490,408,0,386,20,d,cream,22,6);
+  for(const s of both)box(490+s*148,427,0,13,1,d-8,clay);
+  break;
+ case 'slats':
+  for(const s of both){
+   box(s*469,0,0,56,425,d-34,shade(t,-15),6);
+   box(s*469,354,0,86,57,d,shade(t,-5),6)
+  }
+  box(0,131,0,919,63,38,t,4);
+  for(let i=-3;i<=3;i++)box(0,403,56*i,w,47,44,shade(t,i%3*3),8,5);
+  break;
+ case 'counterStool':
+  legs(177,177,641,42,ink,65);
+  for(const s of both){
+   box(0,206,s*154,310,21,21,ink,7);
+   box(s*154,206,0,21,21,310,ink,7)
+  }
+  disc(0,631,0,w,59,t,18);
+  break;
+ case 'ovalTable':
+  for(const s of both){
+   const x=s*469;
+   post(x,0,0,402,360,703,shade(t,-24));
+   if(!low)for(let i=0;i<32;i++){
+    const a=2*Math.PI*i/32,dx=Math.sin(a),dz=Math.cos(a);
+    post(x+dx*193,3,dz*193,31,29,680,shade(t,-7),-dx*20,-dz*20)
+   }
+  }
+  box(0,679,0,w-62,33,d-62,shade(t,-16),419,10,{steps:10});
+  box(0,702,0,w,48,d,t,450,16,{steps:12});
+  break;
+ case 'trestle':
+  for(const s of both){
+   for(const j of both)box(s*529,0,j*311,58,700,58,shade(t,-4),6,4,{dz:-j*237});
+   box(s*529,309,0,48,54,434,shade(t,-18),5);
+   box(s*529,654,0,84,54,610,shade(t,-10),6)
+  }
+  box(0,611,0,1110,64,71,shade(t,-14),6);
+  box(0,703,0,w,42,d,t,20,9);
+  break;
+ case 'pedestal':
+  disc(0,0,0,356,23,shade(t,-16));
+  post(0,18,0,204,62,158,t);
+  post(0,168,0,62,54,259,t);
+  post(0,422,0,54,185,57,t);
+  disc(0,470,0,w,40,t,12);
+  break;
+ case 'nesting':
+  for(const i of [0,1]){
+   const x=i?264:-185,z=i?65:0,r=i?241:320,top=i?315:440;
+   for(const a of [1,3,5]){
+    const u=(a-.5)*Math.PI/3,dx=Math.cos(u),dz=Math.sin(u);
+    post(x+dx*r*.72,0,z+dz*r*.72,26,34,top-29,ink,-dx*38,-dz*38)
+   }
+   disc(x,top-39,z,r*2,39,i?shade(t,-32):t,10)
+  }
+  break;
+ case 'slimConsole':
+  for(const s of both){
+   for(const j of both)box(s*509,0,j*119,24,785,24,ink,5);
+   box(s*509,0,0,24,24,252,ink,3)
+  }
+  box(0,111,0,993,23,263,t,12,4);
+  box(0,638,-6,1054,128,265,shade(t,-23),7);
+  for(const s of both){
+   box(s*263,644,124,518,115,22,t,4,3);
+   cylinder(s*73,699,141,12,13,ink)
+  }
+  box(0,764,0,w,36,d,t,9,5);
+  break;
+ case 'plinth':
+  box(0,0,0,w-92,43,d-92,shade(t,-65),15);
+  box(0,36,0,w,272,d,shade(t,-6),26,5);
+  box(0,306,0,w-6,9,d-6,shade(t,-30),26);
+  box(0,313,0,w,37,d,t,28,7);
+  break;
+ case 'platform':
+  legs(799,982,183,68,ash);
+  box(0,148,15,w,122,d-30,ash,35,12);
+  for(let i=-9;i<=9;i++)box(i*95,221,-1034,72,626,61,shade(ash,(i%3)*3),10,5);
+  box(0,829,-1035,w,66,70,ash,13,9);
+  box(0,259,22,1621,206,1980,linen,49,21);
+  box(0,440,208,1662,111,1647,cream,74,45);
+  box(0,493,-483,1659,73,262,white,47,24);
+  for(const s of both)box(s*405,446,-744,760,162,405,white,112,74,{rot:s*.052});
+  box(0,535,604,1684,54,557,t,51,21);
+  for(const s of both)box(0,588,604+s*227,1626,1,16,shade(t,-23));
+  break;
+ case 'openNight':
+  for(const s of both)box(s*207,0,0,31,h-22,d,t,10,5);
+  box(0,59,0,w,31,d,t,7,3);
+  box(0,257,-12,w-56,229,d-28,shade(t,-25),3);
+  box(0,263,178,w-76,209,25,shade(t,4),7,4);
+  box(0,446,188,109,14,9,shade(t,-95),4);
+  box(0,483,0,w,32,d,t,10,5);
+  break;
+ case 'vanity':
+  legs(433,183,701,43,ash,35);
+  box(0,587,-9,w-45,131,d-37,shade(t,-29),18,5);
+  for(const s of both){
+   box(s*237,592,218,469,119,23,t,6,3);
+   cylinder(s*237,650,233,13,14,brass)
+  }
+  box(0,709,0,w,36,d,t,51,10);
+  box(0,745,-188,50,383,39,ash,6);
+  cylinder(0,1051,-171,269,41,ash);
+  cylinder(0,1051,-149,246,6,0xc1dbdd);
+  break;
+ case 'fluted':
+  legs(733,149,162,43,ink,34);
+  box(0,139,-20,w,607,d-40,shade(t,-23),24,6);
+  for(const s of both){
+   box(s*401,148,168,798,582,38,shade(t,-28),14);
+   const n=low?10:24;
+   for(let i=0;i<n;i++)box(s*401+(i-(n-1)/2)*786/n,149,186,751/n,583,38,shade(t,i%3*3),18,6,{steps:2});
+   box(s*401,147,200,7,585,8,shade(t,-77))
+  }
+  box(0,732,0,w,23,d,t,26,6);
+  break;
+ case 'shelves':
+  for(const s of both)for(const j of both)post(s*544,0,j*136,26,26,h,ink);
+  for(let i=0;i<5;i++){
+   const y=76+i*369;
+   box(0,y,0,w,28,d,t,31,5);
+   if(i<4)books(i%2?-129:-452,y+28,7,i%2?7:4);
+   if(i===2||i===0)box(323,y+29,-9,303,206,267,i?cream:sage,15,7);
+   if(i===3)post(-351,y+27,0,124,170,219,clay)
+  }
+  break;
+ case 'cubes':
+  for(const s of both)box(s*637,0,0,29,h,d,t,5);
+  box(0,0,-169,w-42,h,22,shade(t,-53));
+  for(let i=0;i<3;i++)box(0,27+i*331,0,w,26,d,t,4);
+  for(const s of both){
+   box(s*208,46,0,25,h-51,d,t,4);
+   box(s*425,53,18,350,253,299,ash,26,9);
+   for(let i=0;i<6;i++)box(s*425,73+i*38,161,341,9,13,shade(ash,-17),6);
+   box(s*425,226,169,96,23,9,shade(ash,-64),4)
+  }
+  books(-152,54,30,7);books(297,384,13,4);break;
+ case 'sliding':
+  box(0,0,-18,w-88,105,d-59,shade(t,-49));
+  box(0,87,-41,w,h-87,d-82,shade(t,-25),13,4);
+  for(const s of both){
+   const z=s===1?252:287;
+   box(s*423,118,z,881,2013,43,t,12,4);
+   box(s*800,801,z+22,30,496,2,shade(ash,-38),4)
+  }
+  box(0,h-28,0,w,28,d,ash,8);
+  box(0,90,0,w,32,d,ash,8);break;
+ case 'rail':
+  for(const s of both){
+   box(s*480,0,0,45,36,d,ink,16,5);
+   post(s*480,20,0,34,34,h-20,t)
+  }
+  box(0,110,0,w,27,d-52,ash,18,5);
+  cylinder(0,h-57,0,17,w,t,true);
+  for(let i=0;i<3;i++){
+   const x=-323+i*147,y=357+(i%2)*241,c=[cream,sage,clay][i];
+   post(x,1452,0,10,10,149,brass);
+   for(const j of both)post(x,1360,j*180,25,25,107,ash,0,-j*180);
+   box(x,y,0,94,1369-y,393,c,31,19);
+   box(x,1354,0,95,95,391,c,27,5,{profile:[[0,0],[.5,12],[1,40]]})
+  }
+  break;
+ case 'tripod':
+  for(let i=0;i<3;i++){
+   const a=i*2*Math.PI/3+.21,x=228*Math.cos(a),z=228*Math.sin(a);
+   post(x,0,z,24,35,1289,ash,-x*1.14,-z*1.14)
+  }
+  post(0,1017,0,67,67,176,ink);
+  post(0,1150,0,w,w-44,400,t);
+  disc(0,1543,0,w-53,7,shade(t,-18),2);break;
+ case 'dome':
+  disc(0,0,0,186,29,shade(t,-20));
+  post(0,23,0,86,62,214,t);
+  disc(0,207,0,281,24,cream);
+  box(0,219,0,w,h-219,d,t,w/2,0,{steps:9,profile:[[0,0],[.21,3],[.41,14],[.64,38],[.81,65],[.95,107],[1,149]]});
+  break;
+ case 'vase':
+  box(0,0,0,w,h,d,t,w/2,0,{steps:9,profile:[[0,49],[.08,24],[.24,2],[.4,0],[.63,20],[.81,66],[.9,72],[1,63]]});
+  disc(0,h-1,0,96,1,shade(t,-97),0);break;
+ case 'wool':
+  box(0,0,0,w,h-2,d,t,23);
+  for(const s of both){
+   for(const [x,a] of [[836,83],[917,12],[989,26]])box(s*x,h-2,0,a,2,d-16,shade(t,-62));
+   for(let i=-13;i<=13;i++)box(s*1098,h-2,i*57,82,2,9,shade(t,-33))
+  }
+  break;
  case 'bed':{
   legs(787,1012,126,56,0x504d49,6);
   box(0,115,-1025,1720,1067,110,shade(t,-18),25,19);
@@ -1449,8 +1852,9 @@ function placedFurniture(){
  piece('plant',3760,345,0,0,'Bedroom plant',0xe8cda7)
  ]
 }
+const rug=p=>p.model==='rug'||p.model==='wool';
 function collision(a,b){
- if(b===a||b.type==='floor'||!visible(b)||a.y>=b.y+b.h||b.y>=a.y+a.h||a.model==='rug'||b.model==='rug')return false;
+ if(b===a||b.type==='floor'||outlet(b)||!visible(b)||a.y>=b.y+b.h||b.y>=a.y+a.h||rug(a)||rug(b))return false;
  let u=a.angle*rad,v=b.angle*rad;
  for(let q of [u,u+Math.PI/2,v,v+Math.PI/2]){
   let sep=Math.abs((a.x-b.x)*Math.cos(q)+(a.z-b.z)*Math.sin(q));
@@ -1459,7 +1863,7 @@ function collision(a,b){
  return true
 }
 function thumb(el,p){
- if(['sofa','chair','armchair','corner'].includes(p.model))p.angle=180;
+ if(['sofa','chair','armchair','corner','linenSofa','oakChair','spindle'].includes(p.model))p.angle=180;
  if(['kitchen','fridge','sink','wc'].includes(p.kind))p.angle=90;
  const g=el.getContext('2d'),[w,d]=halfExtents(p),pixels=el.width*el.height;
  const k=Math.min(el.width*.87/(1.78*w+.912*d),el.height*.86/(.42*w+.82*d+.89*p.h));
@@ -1474,7 +1878,7 @@ function floorSymbol(p){
  const slab=(x,z,a,b,fill,r=.05)=>{
   ctx.beginPath();ctx.roundRect(x*w,z*d,a*w,b*d,size*r);shape(fill)
  };
- const oval=(r,fill)=>{ctx.beginPath();ctx.ellipse(0,0,w*r,d*r,0,0,Math.PI*2);shape(fill)};
+ const oval=(r,fill,x=0,z=0,rZ=r)=>{ctx.beginPath();ctx.ellipse(w*x,d*z,w*r,d*rZ,0,0,Math.PI*2);shape(fill)};
  const rule=(x,y,u,v)=>line([w*x,d*y],[w*u,d*v]);
  ctx.strokeStyle='#3c524d';ctx.lineWidth=1;
  if(p.model==='plant'){
@@ -1486,30 +1890,70 @@ function floorSymbol(p){
   }
   return
  }
- if(['table','lamp','stool','ottoman','floorLamp'].includes(p.model))oval(.5,colour);
+ if(p.model==='nesting'){
+  oval(.238,colour,.261,.1,.377);oval(.238,'#36251240',.261,.1,.377);
+  oval(.317,colour,-.183,0,.5);return
+ }
+ if(['table','lamp','stool','ottoman','floorLamp','tripod','dome','counterStool','pedestal','vase'].includes(p.model))oval(.5,colour);
  else if(p.model==='corner'){slab(-.5,-.05,1,.55,colour);slab(-.5,-.5,.35,.67,colour)}
- else slab(-.5,-.5,1,1,colour,p.model==='coffee'?.42:.06);
+ else slab(-.5,-.5,1,1,p.model==='spindle'?'#dbb887':colour,({coffee:.42,ovalTable:.5,spindle:.37})[p.model]??.06);
  if(size<9)return;
  ctx.lineWidth=.85;ctx.strokeStyle='#36453fa6';
  switch(p.model){
- case 'bed':case 'single':{
+ case 'bed':case 'single':case 'platform':{
   const single=p.model==='single';
+  if(p.model==='platform')slab(-.5,-.5,1,1,'#dbb887',.03);
   slab(-.46,-.43,.92,.89,'#fffcf6');
   for(const x of single?[-.371]:[-.426,.016])slab(x,-.406,single?.742:.412,.197,'#f4f0e9',.075);
   slab(-.46,-.153,.92,.61,'#f9f5ef');
   slab(-.464,-.18,.928,.09,'#ede7dd',.035);
-  slab(-.45,.23,.9,.13,colour+'66',.016);break
+  if(p.model==='platform')slab(-.46,.154,.92,.26,colour,.024);
+  else slab(-.45,.23,.9,.13,colour+'66',.016);
+  break
  }
- case 'sofa':case 'armchair':case 'corner':{
-  const n=p.model==='sofa'?2:p.model==='corner'?3:1,pad=n===1?.147:.081;
+ case 'sofa':case 'armchair':case 'corner':case 'linenSofa':case 'oakChair':{
+  const n=p.model==='sofa'?2:p.model==='corner'||p.model==='linenSofa'?3:1,pad=p.model==='oakChair'?.09:n===1?.147:.081;
   for(let i=0;i<n;i++){
-   const a=(1-2*pad)/n,x=-.5+pad+i*a,top=n===3&&i!==0?-.04:-.47;
+   const a=(1-2*pad)/n,x=-.5+pad+i*a,top=p.model==='corner'&&i!==0?-.04:-.47;
    slab(x,top,a,.27-top,'#ffffff3d',.077);
    slab(x,.22,a,.226,'#ffffff19',.077)
   }
-  for(const x of [-.49,.5-pad])slab(x,n===3?-.026:-.47,pad-.01,n===3?.43:.87,colour,.055);
+  for(const x of [-.49,.5-pad])slab(x,p.model==='corner'?-.026:-.47,pad-.01,p.model==='corner'?.43:.87,p.model==='oakChair'?'#dbb887':colour,.055);
+  if(p.model==='linenSofa'){
+   slab(-.415,-.12,.13,.22,'#84978b',.05);
+   slab(.285,-.12,.13,.22,'#b36a50',.05)
+  }
   break
  }
+ case 'daybed':
+  slab(-.468,-.46,.12,.92,'#ffffff42',.06);
+  slab(.155,-.49,.196,.98,'#eee4d3',.01);
+  for(const x of [.18,.326])rule(x,-.48,x,.48);break;
+ case 'spindle':slab(-.48,.34,.96,.15,colour,.05);break;
+ case 'pedestal':case 'counterStool':case 'dome':oval(.434,'#ffffff21');break;
+ case 'tripod':oval(.442,'#ffffee99');oval(.11,'#e1ba7e');break;
+ case 'vase':oval(.24,colour);oval(.18,'#624235');break;
+ case 'ovalTable':slab(-.485,-.468,.97,.936,'#ffffff0f',.46);break;
+ case 'nesting':break;
+ case 'trestle':case 'plinth':slab(-.485,-.47,.97,.94,'#ffffff14',.035);break;
+ case 'slats':for(let i=-3;i<=3;i++)rule(-.485,i*.142,.485,i*.142);break;
+ case 'fluted':
+  if(size>17)for(let i=-10;i<=10;i++)rule(i*.045,.365,i*.045,.485);
+  rule(-.485,.365,.485,.365);rule(0,.37,0,.49);break;
+ case 'wool':
+  for(const s of [-1,1]){
+   slab(s*.366-.02,-.478,.04,.956,'#62493144',.002);
+   for(const x of [.403,.434])rule(s*x,-.478,s*x,.478)
+  }
+  break;
+ case 'openNight':slab(-.14,.36,.28,.05,'#705540',.02);break;
+ case 'vanity':slab(-.27,-.408,.54,.11,'#b4d2d2',.04);rule(-.46,.4,.46,.4);break;
+ case 'shelves':case 'cubes':rule(-.49,.353,.49,.353);for(const s of [-1,1])rule(s*.16,.353,s*.16,.48);break;
+ case 'rail':
+  slab(-.49,-.48,.98,.96,'#dbb887',.02);
+  for(const [i,tone] of ['#eee4d3','#84978b','#b36a50'].entries())slab(-.352+i*.14,-.452,.09,.904,tone);
+  slab(-.49,-.04,.98,.08,colour,.01);break;
+ case 'sliding':case 'slimConsole':rule(-.49,.356,.49,.356);rule(.013,.356,.013,.48);break;
  case 'chair':slab(-.43,-.44,.86,.75,'#ffffff22',.19);slab(-.47,.31,.94,.17,'#ae805e');break;
  case 'coffee':slab(-.066,-.15,.275,.26,'#678e87',.012);slab(-.02,-.1,.234,.196,'#f8f1df',.01);break;
  case 'rug':
@@ -1531,6 +1975,7 @@ function floorSymbol(p){
 }
 // Render each library preview just once, then reuse it in the object list.
 const previews=new Map();
+let swapping=false;
 function fillPreviews(root){
  root.querySelectorAll('canvas[data-preview]').forEach(el=>{
   const key=el.dataset.preview;
@@ -1542,10 +1987,11 @@ function fillPreviews(root){
  })
 }
 function preview(key,title,quick=false){
- const [name,w,d]=library[key]||fixtures[key];
- return `<button class="preview" data-insert="${key}" id="${quick?'quick-':'insert-'}${key}" title="${tr('Add')} «${tr(name)}» · ${w} × ${d} ${mmUnit()}">
+ const [name,w,d,h]=library[key]||fixtures[key],swap=swapping&&!quick;
+ const same=swap&&key===(current().model||current().kind);
+ return `<button class="preview${same?' current':''}" data-insert="${key}" id="${quick?'quick-':'insert-'}${key}" title="${tr(swap?'Replace':'Add')} · ${tr(name)} · ${w} × ${d} × ${h} ${mmUnit()}">
   <canvas data-preview="${key}" width="248" height="152"></canvas><span>${tr(title||name)}</span>
-  ${quick?'':'<small>'+w+' × '+d+' '+mmUnit()+'</small>'}<i class="badge">${icon('plus')}</i></button>`
+  ${quick?'':'<small>'+w+' × '+d+' '+mmUnit()+'</small>'}<i class="badge">${icon(same?'check':swap?'swap':'plus')}</i></button>`
 }
 function chips(list,selected,data){
  return list.map(k=>`<button data-${data}="${k}" class="${selected===k?'active':''}" aria-pressed="${selected===k}">${tr(k)}</button>`).join('')
@@ -1559,15 +2005,24 @@ function filterCatalog(){
 function catalogTab(name){
  catalogFilter=name;
  $('categories').innerHTML=chips(['All',...Object.keys(categories)],catalogFilter,'category');
+ const bar=$('categories'),active=bar.querySelector('.active');
+ bar.scrollLeft=active.offsetLeft-bar.offsetLeft-(bar.clientWidth-active.offsetWidth)/2;
  filterCatalog()
 }
-function showCatalog(){
+function showCatalog(replace=false){
  if(!project.scale||mode==='scale')return;
- const r=activeRoom();
- $('destination').textContent=ru?
+ const r=activeRoom(),p=current();
+ swapping=replace===true&&p&&!locked(p)&&catalogKeys.includes(p.model||p.kind);
+ $('library').classList.toggle('swapping',swapping);
+ $('libTitle').textContent=tr(swapping?'Replace item':'Furniture library');
+ if(swapping)$('destination').textContent=ru?
+  'Вместо «'+partName(p)+'». Положение и угол сохранятся, размеры будут из каталога.':
+  'Replacing '+partName(p)+'. Keep the position and rotation, use the new item’s dimensions.';
+ else $('destination').textContent=ru?
   (r?'Выбрано помещение «'+r.name+'». ':'')+'Выберите предмет, затем перетащите его на место.':
   r?'Adding to '+r.name+'. Choose an item, then drag to position.':'Choose an item to add it, then drag it into place.';
- $('findItem').value='';showDialog('library');catalogTab('All');
+ const group=swapping&&Object.keys(categories).find(k=>k!=='Nordic'&&categories[k].includes(p.model||p.kind));
+ $('findItem').value='';showDialog('library');catalogTab(group||'All');
  if(matchMedia('(pointer:fine)').matches)$('findItem').focus()
 }
 $('findItem').oninput=filterCatalog;
@@ -1575,7 +2030,13 @@ $('categories').onclick=e=>{
  const b=e.target.closest('button');if(b)catalogTab(b.dataset.category)
 };
 $('grid').onclick=e=>{
- const b=e.target.closest('button');if(b){closeDialog();addPiece(b.dataset.insert)}
+ const b=e.target.closest('button');if(!b)return;
+ const key=b.dataset.insert,replace=swapping,p=current();closeDialog();
+ if(!replace){addPiece(key);return}
+ if(!p||locked(p)||key===(p.model||p.kind))return;
+ const q=catalogPiece(key,p.x,p.z);
+ q.angle=p.angle;q.y=p.y;
+ remember();reveal(q);project.parts[selected]=q;keepInView(q);update()
 };
 action('catalog',showCatalog);action('plain',()=>{closeDialog();addPlain()});
 action('fromfile',()=>{closeDialog();$('model').click()});
@@ -1800,7 +2261,7 @@ function restore(from,to){
  if(!project.scale){is3=false;showImage=true}
  if(!project.parts.length)is3=false;
  mode=project.scale?'pick':'scale';
- points=[];ghost=null;guides=[];objectQuery='';
+ clearDrawing();objectQuery='';
  if(!is3&&!project.scale||!project.parts.length)fit();
  if(selected>=0&&!visible(current()))selected=-1;
  changed();update()
@@ -1809,6 +2270,7 @@ function undo(){restore(undoStack,redoStack)}
 function redo(){restore(redoStack,undoStack)}
 function begin(p,image,id=null,fresh=false){
  closeDialog();closePopup();
+ relocating=-1;repeatOutlets=false;showOutletPins=true;showOutletHeights=false;
  project=p;img=image;started=true;is3=!!p.parts.length&&!!p.scale;cut=true;showImage=true;
  yaw=-.365;pitch=.97;labelsOn=false;showMeasures=true;showGaps=false;opacity=.72;
  selected=-1;focused=null;mode=p.scale?'pick':'scale';points=[];ghost=null;guides=[];drag=null;batch=null;pendingEdit=null;
@@ -1826,7 +2288,7 @@ function startFlat(name='My apartment',fresh=false){
  begin(sample,null,null,fresh)
 }
 function clearDrawing(){
- points=[];ghost=null;guides=[]
+ points=[];ghost=null;guides=[];relocating=-1
 }
 function tool(t){
  if(mode==='scale'&&t!=='scale'&&!project.scale)return;
@@ -1851,7 +2313,8 @@ function selectTab(name){
  update()
 }
 function reveal(p){
- if(p.kind)project.hideFixtures=false;
+ if(outlet(p)){project.hideOutlets=false;delete outletWall(p)?.hidden}
+ else if(p.kind)project.hideFixtures=false;
  else if(isLoose(p))project.hideFurniture=false;
  delete p.hidden
 }
@@ -1874,8 +2337,9 @@ function copyName(name){
 function duplicate(){
  if(batch){duplicateBatch();return}
  const p=current();if(!p||p.base)return;
+ if(outlet(p)){duplicateOutlet(p);return}
  const q={...p,x:p.x+200,z:p.z+200,locked:false};
- delete q.detected;
+ delete q.detected;delete q.wallID;delete q.wallAxis;
  if(q.type==='floor'){delete q.room;q.name=copyName(partName(p))}
  if(furniture(p)){q.name=copyName(partName(p));freePosition(q)}
  add(q)
@@ -1884,6 +2348,14 @@ function remove(){
  const targets=batch?[...batch]:current()?[selected]:[];
  if(!targets.length)return;
  if(targets.some(i=>locked(project.parts[i]))){say('Unlock this part to delete it.');return}
+ if(targets.length===1){
+  const dependents=mountedOn(project.parts[targets[0]]);
+  if(dependents.length){
+   if(dependents.some(locked)){say('Unlock the outlets on this wall first.',true);return}
+   if(!confirm(ru?`Удалить стену вместе с розетками (${dependents.length})?`:`Delete the wall and its outlets (${dependents.length})?`))return;
+   targets.push(...dependents.map(q=>project.parts.indexOf(q)))
+  }
+ }
  remember();
  const assets=new Set();
  for(const i of targets.sort((a,b)=>b-a)){
@@ -1902,8 +2374,9 @@ function remove(){
 function turn(delta){
  if(batch){turnBatch(delta);return}
  const p=current();if(!p||locked(p))return;
+ if(outlet(p)){editOutlet(p,{side:-p.side});return}
  if(wallJoint(p)){say('Turn off “Keep wall joined” to rotate this opening.');return}
- remember();p.angle=(p.angle+delta+720)%360;update()
+ remember();p.angle=(p.angle+delta+720)%360;syncMounted(p);update()
 }
 function toggleLock(index){
  const p=project.parts[index];if(!p||p.base)return;
@@ -1931,6 +2404,169 @@ function fromAxes(p,u,v){
 function contains(p,x,z,padding=0){
  const [u,v]=localAxes(p,x,z);
  return Math.abs(u)<=p.w/2+padding&&Math.abs(v)<=p.d/2+padding
+}
+// An outlet stores its wall, face and distance along the wall. Its ordinary
+// part coordinates are derived from that attachment for rendering and GLB.
+const plateSize=86,plateDepth=16;
+const plateWidth=n=>plateSize+71*(n-1);
+const outletHeight=p=>p.y+plateSize/2;
+const outletWall=p=>project.parts.find(w=>w.type==='wall'&&w.wallID===p.wallID);
+const mountedOn=w=>w?.type==='wall'&&w.wallID?project.parts.filter(p=>outlet(p)&&p.wallID===w.wallID):[];
+function wallFrame(w){
+ const axis=w.wallAxis??(w.w>=w.d?0:1);
+ return {x:w.x,z:w.z,angle:w.angle+90*axis,w:axis?w.d:w.w,d:axis?w.w:w.d,axis}
+}
+function attach(p,w){
+ w.wallID??=newID();w.wallAxis??=wallFrame(w).axis;p.wallID=w.wallID;
+ setOutletPose(p,w)
+}
+function reattach(p,w,axis){
+ w.wallAxis=axis;
+ const f=wallFrame(w),[u,v]=localAxes(f,p.x,p.z);
+ p.offset=u+f.w/2;p.side=v<0?-1:1;
+ attach(p,w)
+}
+function setOutletPose(p,w){
+ const f=wallFrame(w);
+ p.w=plateWidth(p.sockets);p.d=plateDepth;p.h=plateSize;
+ p.angle=(f.angle+(p.side<0?180:0))%360;
+ [p.x,p.z]=fromAxes(f,p.offset-f.w/2,p.side*(f.d+p.d)/2)
+}
+function syncMounted(w,keepPosition=false){
+ for(const p of mountedOn(w)){
+  if(keepPosition){
+   const f=wallFrame(w);
+   p.offset=localAxes(f,p.x,p.z)[0]+f.w/2
+  }
+  setOutletPose(p,w)
+ }
+}
+function fitsMounted(w){
+ if(w.type!=='wall'||!w.wallID)return true;
+ const length=wallFrame(w).w;
+ return mountedOn(w).every(p=>p.offset+p.w/2<=length+.001&&p.y>=w.y-.001&&p.y+p.h<=w.y+w.h+.001)
+}
+function displayedHeight(p){
+ if(!cut||level(p)!==1)return p.h;
+ let cap=p.cutAt??1180;
+ // Cut the wall just above higher outlets so that the plates stay mounted.
+ if(p.wallID)for(const q of mountedOn(p))if(visible(q))cap=Math.max(cap,q.y+q.h-p.y+60);
+ return Math.min(p.h,cap)
+}
+function outletProblem(p,w,ignore=null,neighbours=mountedOn(w)){
+ if(!w)return 'Choose a solid section of a wall.';
+ const width=plateWidth(p.sockets),length=wallFrame(w).w;
+ if(width>length||p.offset<width/2-.001||p.offset>length-width/2+.001)return 'This plate does not fit on this wall.';
+ if(p.y<w.y-.001||p.y+plateSize>w.y+w.h+.001)return 'The outlet would be outside the wall. Change its height.';
+ if(neighbours.some(q=>q!==ignore&&q.side===p.side&&Math.abs(q.y-p.y)<plateSize-.001&&
+  Math.abs(q.offset-p.offset)<(q.w+width)/2-.001))return 'This position is occupied by another outlet.';
+ return ''
+}
+// Resolve against the incoming parts, even while a different plan is open.
+function resolveOutlets(parts,rescaling=false){
+ const walls=new Map();
+ const invalid=()=>{throw Error(rescaling?'The outlets would overlap or extend past a wall at this scale.':'Invalid outlet or wall reference.')};
+ for(const w of parts)if(w.type==='wall'){
+  if(w.wallAxis!=null&&w.wallAxis!==0&&w.wallAxis!==1)invalid();
+  if(w.wallID==null)continue;
+  if(typeof w.wallID!=='string'||!w.wallID||walls.has(w.wallID))invalid();
+  walls.set(w.wallID,{wall:w,neighbours:[]})
+ }
+ for(const p of parts)if(outlet(p)){
+  const group=walls.get(p.wallID);
+  if(!group||p.kind||p.model||p.base||!Number.isInteger(p.sockets)||p.sockets<1||p.sockets>4||
+   ![1,-1].includes(p.side)||!Number.isFinite(p.offset))invalid();
+  const {wall,neighbours}=group;
+  if(outletProblem(p,wall,null,neighbours))invalid();
+  p.colour??=0xf9f8f2;attach(p,wall);neighbours.push(p)
+ }
+}
+function outletProbe(p){
+ // Check the faceplate and the small space immediately in front of it.
+ const probe={...p,d:p.d+36};
+ [probe.x,probe.z]=fromAxes(p,0,18);
+ return probe
+}
+function socketBlockers(p){
+ const probe=outletProbe(p);
+ return project.parts.filter(q=>furniture(q)&&collision(probe,q))
+}
+function coveredOutlets(p){
+ return project.parts.filter(q=>outlet(q)&&visible(q)&&collision(outletProbe(q),p))
+}
+function outletRoom(p,rooms){
+ const point=fromAxes(p,0,65);
+ return rooms.find(r=>r.floors.some(f=>contains(f,...point)))?.name||''
+}
+function editOutlet(p,change,fromInput=false){
+ if(locked(p))return;
+ const w=outletWall(p),q={...p,...change},error=outletProblem(q,w,p);
+ if(error){if(fromInput)refreshInspector(p);say(error,true);return}
+ if(Object.keys(change).every(k=>p[k]===q[k]))return;
+ remember();Object.assign(p,change);setOutletPose(p,w);
+ if(fromInput){refreshInspector(p);draw()}else update()
+}
+function duplicateOutlet(p){
+ const w=outletWall(p),q={...p,locked:false};
+ const span=wallFrame(w).w,near=mountedOn(w).filter(o=>o.side===q.side);
+ const step=Math.max(350,p.w+65);
+ // Prefer a distinct nearby position, including gaps between other plates.
+ const edges=near.flatMap(o=>[o.offset-(o.w+p.w)/2-1,o.offset+(o.w+p.w)/2+1]);
+ const offsets=[p.offset+step,p.offset-step,...edges.sort((a,b)=>Math.abs(a-p.offset)-Math.abs(b-p.offset)),p.w/2,span-p.w/2];
+ for(const offset of offsets){
+  q.offset=offset;if(outletProblem(q,w))continue;
+  setOutletPose(q,w);add(q);keepInView(q);return
+ }
+ say('No space for another outlet on this side.',true)
+}
+function startOutlet(p=null,move=false){
+ if(!project.scale||mode==='scale')return;
+ if(p)outletSettings={sockets:p.sockets,height:outletHeight(p),colour:p.colour};
+ side.hidden=false;side.classList.remove('small','big');
+ tool('outlet');
+ if(move){relocating=project.parts.indexOf(p);update()}
+ panel.scrollTop=0
+}
+function outletAt(x,y,free){
+ const point=world(x,y),range=Math.min(300,16/zoom);
+ let best=Infinity,w,f,u,v;
+ for(const wall of project.parts){
+  if(wall.type!=='wall'||!visible(wall))continue;
+  const frame=wallFrame(wall),[a,b]=localAxes(frame,...point);
+  const end=Math.max(0,Math.abs(a)-frame.w/2),edge=Math.abs(b)-frame.d/2;
+  const score=Math.hypot(end,Math.max(0,edge))+.001*Math.abs(edge);
+  if(score<best&&score<=range){best=score;w=wall;f=frame;u=a;v=b}
+ }
+ if(!w)return {error:'Choose a solid section of a wall.'};
+ const {sockets,height,colour}=outletSettings,width=plateWidth(sockets);
+ // A tap on an exterior wall defaults to the face that borders a room.
+ const inside=side=>{
+  const test=fromAxes(f,u,side*(f.d/2+75));
+  return project.parts.some(q=>q.type==='floor'&&!q.base&&contains(q,...test))
+ };
+ let side=v<0?-1:1;
+ if(Math.abs(v)<=f.d/2+20&&!inside(side)&&inside(-side))side=-side;
+ const offset=clamp(gridRound(u+f.w/2,gridStep(free)),width/2,f.w-width/2);
+ const prior=project.parts[relocating];
+ const p={...(prior||part('outlet',0,0,width,plateDepth,plateSize)),sockets,side,offset,colour,y:height-plateSize/2};
+ setOutletPose(p,w);
+ return {p,w,error:outletProblem(p,w,prior)}
+}
+function placeOutlet(x,y,free){
+ const {p,w,error}=outletAt(x,y,free);
+ if(error){say(error,true);return}
+ remember();attach(p,w);reveal(p);ghost=null;guides=[];
+ if(relocating>=0){project.parts[relocating]=p;selectPart(relocating);return}
+ project.parts.push(p);
+ if(repeatOutlets)update();else selectPart(project.parts.length-1)
+}
+function shiftOutlet(p,dx,dz,free,from=p,snap=true){
+ const w=outletWall(p),f=wallFrame(w);
+ const delta=dx*Math.cos(f.angle*rad)+dz*Math.sin(f.angle*rad);
+ const raw=from.offset+delta,step=snap?gridStep(free):0;
+ const offset=clamp(step?gridRound(raw,step):Math.round(raw*100)/100,p.w/2,f.w-p.w/2);
+ if(outletProblem({...p,offset},w,p))return false;
+ p.offset=offset;setOutletPose(p,w);return true
 }
 // Group the pieces of the example kitchen. New floors also work independently.
 function roomData(){
@@ -1988,6 +2624,21 @@ function freePosition(p,ignore=null){
 }
 function checkPosition(){
  const n=$('collision'),p=current();if(!n||!p)return;
+ if(outlet(p)){
+  const hits=socketBlockers(p);
+  n.textContent=hits.length?tr('Hidden by furniture')+' · '+hits.map(partName).join(', '):'';
+  n.className=hits.length?'notice':'';return
+ }
+ const alert=$('covered');
+ if(alert){
+  const behind=coveredOutlets(p);
+  alert.hidden=!behind.length;
+  if(behind.length){
+   const label=behind.length>1?tr('May cover several outlets')+' · '+behind.length:
+    tr('May cover an outlet')+' · '+formatMM(outletHeight(behind[0]));
+   alert.innerHTML=icon('outlet')+'<span>'+label+'</span>'+icon('right')
+  }
+ }
  const hits=furniture(p)?project.parts.filter(q=>collision(p,q)).map(partName):[];
  const outside=furniture(p)&&!inside(p,project.parts.filter(o=>o.type==='floor'&&!o.base));
  const msg=outside?tr('Outside the floor area.'):hits.length?
@@ -2040,7 +2691,7 @@ function fit(){
   if(showMeasures)for(const m of project.measures)m.forEach(extend)
  }
  if(is3)for(const p of project.parts)if(visible(p)){
-  high=Math.max(high,p.y+(cut&&level(p)===1?Math.min(p.h,p.cutAt??1180):p.h));
+  high=Math.max(high,p.y+displayedHeight(p));
   low=Math.min(low,p.y)
  }
  for(const i of [x,r])for(const j of [z,b])for(const k of [low,high]){
@@ -2067,6 +2718,7 @@ function magnify(k,x=W/2,y=H/2){
  k=next/zoom;ox=x-(x-ox)*k;oy=y-(y-oy)*k;zoom=next;draw()
 }
 function highlight(p){
+ if(is3&&outlet(p)){yaw=-p.angle*rad-.15;pitch=.57}
  const [a,b]=screen(p.x,p.z,p.y+(is3?p.h/2:0)),d=Math.max(200,Math.hypot(p.w,p.d));
  const factor=Math.min((W-60)/d,Math.max(60,H-130)/(d+(is3?p.h*.55:0)));
  magnify(clamp(factor/zoom,.01,100),a,b);
@@ -2123,7 +2775,7 @@ function choice(id,title,on){
  return `<label class="choice"><input type="checkbox" id="${id}" ${on?'checked':''}>${title}</label>`
 }
 function miniPlan(){
- const shell=project.parts.filter(p=>!p.base&&!furniture(p)&&visible(p));
+ const shell=project.parts.filter(p=>!p.base&&!furniture(p)&&!outlet(p)&&visible(p));
  if(!shell.length)return '';
  let [x,z,r,b]=bounds(shell,false),pad=Math.max(r-x,b-z)*.035;
  const blocks=shell.sort((a,b)=>level(a)-level(b)).map(p=>{
@@ -2163,18 +2815,24 @@ function areaTools(){
   <div class="quick">${preview('sofa','Sofa',true)}${preview('chair','Chair',true)}${preview('plant','Plant',true)}</div>
  </section>`
 }
-const groups=['Furniture','Fixtures','Structure'];
-const objectGroup=p=>p.kind?groups[1]:isLoose(p)?groups[0]:groups[2];
+const groups=['Furniture','Fixtures','Structure','Outlets'];
+const objectGroup=p=>outlet(p)?'Outlets':p.kind?'Fixtures':isLoose(p)?'Furniture':'Structure';
 function objectList(){
- const q=searchText(objectQuery),items=project.parts.map((p,i)=>({p,i})).filter(({p})=>!p.base&&(objectFilter==='All'||objectGroup(p)===objectFilter)&&matchesPart(p,q));
+ const q=searchText(objectQuery),rooms=roomData();
+ const items=project.parts.map((p,i)=>({p,i,room:outlet(p)?outletRoom(p,rooms):''}))
+  .filter(({p,room})=>!p.base&&(objectFilter==='All'||objectGroup(p)===objectFilter)&&
+   matchesPart(p,q,outlet(p)?room+' '+outletHeight(p)+' '+outletSummary(p):''));
  $('rows').innerHTML=groups.map(group=>{
   const parts=items.filter(({p})=>objectGroup(p)===group);
   if(!parts.length)return '';
-  return `<div class="object-header"><strong>${tr(group)}</strong><span>${parts.length}</span></div>`+parts.map(({p,i})=>{
-   const title=clean(partName(p)),key=p.model||p.kind,shown=visible(p);
-   const preview=key&&catalogKeys.includes(key)?`<canvas class="miniature" data-preview="${key}" width="124" height="76"></canvas>`:`<span class="tile">${icon(furniture(p)?'cube':p.type)}</span>`;
+  const stats=group==='Outlets'?socketCount(parts.reduce((sum,{p})=>sum+p.sockets,0)):parts.length;
+  return `<div class="object-header"><strong>${tr(group)}</strong><span>${stats}</span></div>`+parts.map(({p,i,room})=>{
+   const title=clean(partName(p)+(room?' · '+room:'')),key=p.model||p.kind,shown=visible(p);
+   const blocked=outlet(p)&&shown&&socketBlockers(p).length?'obstructed':'';
+   const preview=key&&catalogKeys.includes(key)?`<canvas class="miniature" data-preview="${key}" width="124" height="76"></canvas>`:`<span class="tile${outlet(p)?' outlet ':''}${blocked}">${icon(furniture(p)?'cube':p.type)}</span>`;
+   const detail=outlet(p)?outletSummary(p):`${round(p.w)} × ${round(p.d)} ${mmUnit()}`;
    return `<div class="object-row ${shown?'':'off'}">
-    <button class="object-name bare" data-select="${i}" title="${tr('Edit')} · ${title}">${preview}<span class="grow">${title}<small>${round(p.w)} × ${round(p.d)} ${mmUnit()}</small></span></button>
+    <button class="object-name bare" data-select="${i}" title="${tr('Edit')} · ${title}">${preview}<span class="grow">${title}<small>${detail}</small>${blocked?`<small class="obstructed">${tr('Hidden by furniture')}</small>`:''}</span></button>
     <button class="icon bare ${locked(p)?'on':''}" data-lock="${i}" title="${tr(locked(p)?'Unlock':'Lock')} · ${title}">${icon(locked(p)?'lock':'unlock')}</button>
     <button class="icon bare" data-eye="${i}" title="${tr(shown?'Hide':'Show')} · ${title}">${icon(shown?'eye':'eyeOff')}</button></div>`
   }).join('')
@@ -2264,8 +2922,10 @@ function bindBatch(){
  batchList()
 }
 function objectsPanel(){
+ const hasOutlets=project.parts.some(outlet);
+ if(!hasOutlets&&objectFilter==='Outlets')objectFilter='All';
  return `<div class="object-tools"><label class="search">${icon('search')}<input type="search" id="objectSearch" placeholder="${tr('Find an object')}" aria-label="${tr('Find an object')}" value="${clean(objectQuery)}"></label>
- <div class="chips" id="filters">${chips(['All',...groups],objectFilter,'filter')}</div>
+ <div class="chips" id="filters">${chips(['All',...groups.filter(k=>k!=='Outlets'||hasOutlets)],objectFilter,'filter')}</div>
  <div class="row"><button id="multi" title="${tr('Select multiple')}" aria-label="${tr('Select multiple')}">${icon('multi')}<span>${tr('Select multiple')}</span></button>
  <button id="import" title="${tr('Import an uncompressed, static GLB with base colours')}" aria-label="${tr('Import GLB')}">${icon('import')}<span>${tr('Import GLB')}</span></button></div></div>
  <div id="rows"></div>`
@@ -2279,14 +2939,98 @@ function measurementPanel(){
   <div class="row">${btn('pin','Keep dimension','primary')}${btn('again','Clear')}</div></div>`:'<p>'+tr('Click two points on the plan. Keep a dimension to include it in your project and plan image.')+'</p>':''}
   ${list||(!measureMode()?'<p>'+tr('Measure a distance or keep dimensions on the 2D plan.')+'</p>':'')}</section>`
 }
+const socketCount=n=>countText(n,'socket','гнездо','гнезда','гнёзд');
+const outletSummary=p=>socketCount(p.sockets)+' · '+(ru?'центр ':'centre ')+formatMM(outletHeight(p));
+const plateColours=[[0xf9f8f2,'White'],[0xd7c5aa,'Sand'],[0x4c5051,'Graphite']];
+function outletFields(p){
+ const {sockets,colour}=p||outletSettings,height=p?outletHeight(p):outletSettings.height;
+ const wall=p?outletWall(p):null;
+ const min=(wall?.y||0)+plateSize/2,max=(wall?wall.y+wall.h:project.height)-plateSize/2;
+ const segment=(key,n,active)=>`<button data-${key}="${n}" aria-pressed="${active}" class="${active?'active':''}" ${key==='mount'&&(n<min||n>max)?'disabled':''}>${n}</button>`;
+ return `<fieldset class="outlet-controls" ${p&&locked(p)?'disabled':''}>
+  <div class="outlet-card" aria-hidden="true"><div class="plate" style="background:${hex(colour)}">${'<i></i>'.repeat(sockets)}</div></div>
+  <div class="outlet-settings">
+   <div class="field"><small>${tr('Sockets per plate')}</small></div>
+   <div class="segments" role="group" aria-label="${tr('Sockets per plate')}">${[1,2,3,4].map(n=>segment('sockets',n,n===sockets)).join('')}</div>
+   ${number('outletHeight','Height to centre (mm)',height,min,max)}
+   <div class="segments" role="group" aria-label="${tr('Height to centre (mm)')}">${[300,900,1100,1500].map(n=>segment('mount',n,n===height)).join('')}</div>
+   <div class="outlet-tints" role="group" aria-label="${tr('Plate colour')}">
+    ${plateColours.map(([c,key])=>`<button data-plate="${c}" class="${c===colour?'active':''}" aria-pressed="${c===colour}"><i style="background:${hex(c)}"></i>${tr(key)}</button>`).join('')}
+   </div>
+  </div>
+ </fieldset>`
+}
+function outletTool(){
+ const plates=project.parts.filter(outlet),total=plates.reduce((n,p)=>n+p.sockets,0);
+ const ready=project.parts.some(p=>p.type==='wall'&&visible(p)),move=relocating>=0;
+ return `<div class="heading"><h3>${tr(move?'Move to another wall':'Power outlet')}</h3>${btn('endTool',move?'Cancel':'Done','link')}</div>
+  ${ready?`<p>${tr('Click a wall near the side you want.')}</p>${outletFields()}
+   ${move?'':choice('repeatOutlets','Keep placing outlets',repeatOutlets)}`:
+   `<p>${tr('Draw a wall first, then place an outlet on it.')}</p>${btn('startWall',tr('Draw a wall'),'primary wide')}`}
+  ${plates.length?`<section class="heading"><h3>${tr('Outlets')}</h3>${btn('listOutlets',socketCount(total)+icon('right'),'link')}</section>`:''}`
+}
+function outletInspector(p){
+ const length=wallFrame(outletWall(p)).w,min=p.w/2,max=length-min;
+ return `${outletFields(p)}
+ <section><div class="heading"><h3>${tr('Outlet centre')}</h3>${btn('locateOutlet',icon('plan')+tr('Plan view'),'link')}</div>
+  <div class="fields">
+   ${number('outletStart','From wall start (mm)',p.offset,min,max)}
+   ${number('outletEnd','From wall end (mm)',length-p.offset,min,max)}
+  </div>
+  ${locked(p)?'':`<p>${tr('Drag along the wall or enter an exact distance.')}</p>
+   <div class="outlet-actions">${btn('flipOutlet',icon('swap')+tr('Swap wall side'))}
+   ${btn('relocateOutlet',icon('move')+tr('Move to another wall'))}
+   ${btn('anotherOutlet',icon('plus')+tr('More outlets'))}</div>`}
+ </section>`
+}
+function showOutletHeight(n){
+ $('outletHeight').value=decimal(n);
+ for(const b of panel.querySelectorAll('[data-mount]')){
+  const active=n===+b.dataset.mount;
+  b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))
+ }
+}
+function bindOutletFields(p=null){
+ function change(patch,fromInput=false){
+  if(p){
+   if(patch.height!=null){patch.y=patch.height-plateSize/2;delete patch.height}
+   editOutlet(p,patch,fromInput)
+  }else{
+   Object.assign(outletSettings,patch);ghost=null;
+   if(fromInput){showOutletHeight(outletSettings.height);updateHint();draw()}else update()
+  }
+ }
+ for(const b of panel.querySelectorAll('[data-sockets]'))b.onclick=()=>change({sockets:+b.dataset.sockets});
+ for(const b of panel.querySelectorAll('[data-mount]'))b.onclick=()=>change({height:+b.dataset.mount});
+ for(const b of panel.querySelectorAll('[data-plate]'))b.onclick=()=>change({colour:+b.dataset.plate});
+ for(const id of ['outletHeight','outletStart','outletEnd'])if($(id))$(id).onchange=()=>{
+  try{
+   const n=value(id);
+   change(id==='outletHeight'?{height:n}:{offset:id==='outletStart'?n:wallFrame(outletWall(p)).w-n},true)
+  }catch(e){
+   if(p)refreshInspector(p);else showOutletHeight(outletSettings.height);
+   say(e.message,true)
+  }
+ };
+ if($('repeatOutlets'))$('repeatOutlets').onchange=e=>{repeatOutlets=e.target.checked};
+ action('listOutlets',()=>{objectFilter='Outlets';objectQuery='';listScroll=0;selectTab('objects')});
+ action('startWall',()=>tool('wall'));
+ action('flipOutlet',()=>turn(180));
+ action('locateOutlet',()=>{switchView(false);highlight(outletWall(p))});
+ action('relocateOutlet',()=>startOutlet(p,true));
+ action('anotherOutlet',()=>startOutlet(p))
+}
 function buildPanel(){
+ if(mode==='outlet')return outletTool();
  if(mode==='scale')return `<h2>${tr('Set the scale')}</h2><p>${tr('Mark both ends of a known distance, then enter its real length in millimetres. Zoom in for precision.')}</p>
  <div class="plan-tools">${points.length===2?number('known','Actual length (mm)',0,1)+btn('applyScale','Set scale','primary'):''}
  ${btn('again','Reset points')}${project.scale?btn('endTool','Cancel'):btn('replace','Choose another image')}</div>`;
  const intro=mode==='wall'?(wallMethod==='line'?tr('Draw between two endpoints. Lines snap to straight walls and 45° angles. Hold Alt for any angle.'):tr('Mark two opposite corners of the wall footprint.')):
   mode==='floor'?tr('Mark opposite corners to add a rectangular floor. Adjust its exact size in the inspector.'):
   tr('Click an existing wall to cut a matching opening, or draw a rectangle in a gap.');
- return `<h3>${tr('Draw in plan')}</h3><div class="stack">${['wall','floor','door','window'].map(k=>btn(k,icon(k)+tr(labels[k]),mode===k?'active':'')).join('')}</div>
+ const sockets=project.parts.reduce((n,p)=>n+(outlet(p)?p.sockets:0),0);
+ return `<h3>${tr('Draw in plan')}</h3><div class="stack">${['wall','floor','door','window'].map(k=>btn(k,icon(k)+tr(labels[k]),mode===k?'active':'')).join('')}
+ ${btn('outlet',icon('outlet')+tr('Outlet')+(sockets?`<span class="count">${socketCount(sockets)}</span>`:''),'wide')}</div>
  ${drawing()?`<div class="plan-tools">
   ${mode==='wall'?`<div class="segments">${btn('drawLine','Line',wallMethod==='line'?'active':'')}${btn('drawRect','Rectangle',wallMethod==='rect'?'active':'')}</div>${wallMethod==='line'?number('thickness','Wall thickness (mm)',wallThickness,10,2000)+choice('chain','Continue from last endpoint',continuous):''}`:''}
   ${['door','window'].includes(mode)?number('span','Opening width (mm)',openingWidth[mode],50,10000):''}
@@ -2302,6 +3046,7 @@ function buildPanel(){
  <div class="plan-tools"><div class="fields">${number('threshold','Darkness',155,1,254)}${number('minimum','Min. width (mm)',75,10,600)}</div>${btn('detect','Detect walls','wide')}</div></details>`}</section>`
 }
 const palette=[0xe8dfce,0xc7996c,0xac6848,0x809f8d,0x748ea3,0x908596,0x39443f];
+const nordicPalette=[0xefe9dc,0xdab888,0xb77355,0x92a497,0x788d99,0x936853,0x404844];
 // Recognize adjoining wall pieces geometrically, including those in older JSON
 // files. Keep the two outside endpoints fixed while an opening slides or resizes.
 function wallJoint(p,includeDetached=false){
@@ -2320,25 +3065,33 @@ function wallJoint(p,includeDetached=false){
  }
  if(!left||!right||left[span]<1||right[span]<1)return null;
  const a=-p[span]/2-left[span],b=p[span]/2+right[span];
- return {axis,span,minimum,left,right,a,b,origin:{...p}}
+ let low=a+1,high=b-1;
+ for(const w of [left,right])for(const q of mountedOn(w)){
+  if(wallFrame(w).axis!==axis)return null;
+  const centre=localAxes(p,q.x,q.z)[axis];
+  if(w===left)low=Math.max(low,centre+q.w/2);
+  else high=Math.min(high,centre-q.w/2)
+ }
+ return {axis,span,minimum,left,right,a,b,low,high,origin:{...p}}
 }
 function slideOpening(p,joint,offset,width){
- const {axis,span,minimum,left,right,a,b,origin}=joint;
- width=clamp(width,minimum,b-a-2);
- const start=clamp(offset-width/2,a+1,b-1-width),end=start+width;
+ const {axis,span,minimum,left,right,a,b,low,high,origin}=joint;
+ width=clamp(width,minimum,high-low);
+ const start=clamp(offset-width/2,low,high-width),end=start+width;
  function set(piece,l,r){
   const u=(l+r)/2;
   [piece.x,piece.z]=fromAxes(origin,axis?0:u,axis?u:0);
   piece[span]=r-l
  }
- set(left,a,start);set(p,start,end);set(right,end,b)
+ set(left,a,start);set(p,start,end);set(right,end,b);
+ syncMounted(left,true);syncMounted(right,true)
 }
 function dragOpening(p,joint,handle,position,free){
- const {axis,span,origin,minimum,a,b}=joint;
+ const {axis,span,origin,minimum,low,high}=joint;
  const pos=localAxes(origin,...position)[axis],width=origin[span];
  if(!handle){slideOpening(p,joint,gridRound(pos,gridStep(free)),width);return}
  const sign=axis?handle.z:handle.x;
- const size=clamp(gridRound(width/2+pos*sign,gridStep(free)),minimum,(sign<0?-a:b)+width/2-1);
+ const size=clamp(gridRound(width/2+pos*sign,gridStep(free)),minimum,(sign<0?-low:high)+width/2);
  slideOpening(p,joint,(size-width)*sign/2,size)
 }
 function bindOpening(p){
@@ -2354,18 +3107,22 @@ function bindOpening(p){
  }
  action('fillWall',()=>{
   const joint=wallJoint(p);remember();
+  const plates=joint?[...mountedOn(joint.left),...mountedOn(joint.right)]:[];
   if(joint){
    const {origin,a,b,axis,span,left,right}=joint;
    const u=(a+b)/2;[p.x,p.z]=fromAxes(origin,axis?0:u,axis?u:0);p[span]=b-a;
    project.parts=project.parts.filter(q=>q!==left&&q!==right);selected=project.parts.indexOf(p)
   }
   for(const key of ['sill','opening','hinge','sign','freeOpening'])delete p[key];
-  p.name='Wall';p.type='wall';focused=null;update()
+  p.name='Wall';p.type='wall';
+  for(const q of plates)reattach(q,p,joint.axis);
+  focused=null;update()
  })
 }
 // A support sets position and base height once. It does not create a hidden
 // constraint between parts, so a saved plan is still editable by coordinates.
-const surfaces=new Set(['table','longTable','night','coffee','desk','console','dresser','sideboard','bookcase','bench','wardrobe','stool']);
+const surfaces=new Set(['table','longTable','night','coffee','desk','console','dresser','sideboard','bookcase','bench','wardrobe','stool',
+ 'ovalTable','fluted','openNight','trestle','cubes','plinth','slats','counterStool','pedestal','slimConsole','sliding']);
 function supports(p){
  const list=[];
  for(const [i,q] of project.parts.entries()){
@@ -2378,7 +3135,7 @@ function supports(p){
  return list.sort((a,b)=>a.dist-b.dist)
 }
 function surfaceField(p){
- if(!isLoose(p)||p.model==='rug')return '';
+ if(!isLoose(p)||rug(p))return '';
  const options=supports(p);
  if(!options.length&&!p.y)return '';
  const current=options.find(({q,dist})=>dist<.01&&Math.abs(q.y+q.h-p.y)<.01)?.i;
@@ -2392,22 +3149,28 @@ function inspector(p){
  const fixed=locked(p),opening=p.type==='door'||p.type==='window',colour=p.colour??0xb26d50;
  const connection=wallJoint(p,true),joint=!p.freeOpening&&connection;
  const finish=p.type==='box'&&!p.kind?`<section class="tint"><div class="heading"><h3>${tr('Finish')}</h3><small id="hex">${hex(colour).toUpperCase()}</small></div>
-  <div class="swatches">${palette.map(c=>`<button title="${hex(c)}" aria-label="${tr('Finish')} ${hex(c)}" data-colour="${c}" class="${c===colour?'chosen':''}" style="background:${hex(c)}"></button>`).join('')}
-  <input id="tint" aria-label="${tr('Custom colour')}" type="color" value="${hex(colour)}"></div></section>`:
+  <div class="swatches">${(nordic[p.model]?nordicPalette:palette).map(c=>`<button title="${hex(c)}" aria-label="${tr('Finish')} ${hex(c)}" data-colour="${c}" class="${c===colour?'chosen':''}" style="background:${hex(c)}"></button>`).join('')}
+  <input id="tint" aria-label="${tr('Custom colour')}" type="color" value="${hex(colour)}"></div>
+  ${p.model&&!fixed?btn('resetColour','Original colour','link'):''}</section>`:
   p.type==='floor'&&!p.base?`<label class="field single">${tr('Floor finish')}<select id="finish">${[['oak','Oak boards'],['stone','Limestone tile'],['slate','Blue slate']].map(([key,title])=>`<option value="${key}" ${key===p.finish?'selected':''}>${tr(title)}</option>`).join('')}</select></label>`:'';
- return `<div class="inspector">
+ const intro=`<div class="inspector">
   <div class="heading">${iconButton('back','back',ru?'Назад · '+$(tab).textContent.trim():'Back to '+tab)}<h2>${clean(partName(p))}</h2>${iconButton('isolate','focus','Zoom to selection')}${p.base?'':iconButton('lockPart',fixed?'lock':'unlock',fixed?'Unlock object':'Lock object',fixed?'active':'bare')}</div>
   ${fixed?`<div class="note">${p.base?tr('Foundation slab'): tr('This object is locked. Unlock it to move or edit it.')}</div>`:''}
   <label class="field single">${tr('Name')}<input id="nickname" maxlength="64" value="${clean(partName(p))}"></label>
-  <div class="actions">${joint?'':iconButton('turnL','rotateLeft','Rotate left 90° (Shift R)','')+iconButton('turnR','rotateRight','Rotate right 90° (R)','')}
+  <div class="actions">${joint||outlet(p)?'':iconButton('turnL','rotateLeft','Rotate left 90° (Shift R)','')+iconButton('turnR','rotateRight','Rotate right 90° (R)','')}
    ${btn('copy',icon('copy')+tr('Duplicate'))}${iconButton('remove','trash','Delete (Del)','danger')}</div>
+  ${!fixed&&catalogKeys.includes(p.model||p.kind)?btn('swapFurniture',icon('swap')+tr('Replace item')):''}
   <div id="collision" role="status"></div>
+  ${furniture(p)?'<button id="covered" class="notice outlet-alert" hidden></button>':''}`;
+ if(outlet(p))return intro+outletInspector(p)+btn('deselect','Done','wide primary')+'</div>';
+ return intro+`
+  ${p.type==='wall'?btn('socketWall',icon('outlet')+tr('Add outlet'),'wide'):''}
   ${!fixed&&furniture(p)?'<button id="findSpace" class="link" hidden>'+icon('move')+tr('Find free space')+'</button>':''}
   ${finish}
   ${connection?choice('joinWall','Keep wall joined',!p.freeOpening):''}
   ${joint?`<p>${tr('Drag the opening along the wall. The two adjoining sections adjust automatically.')}</p>
-  <div class="fields">${number('openingSize','Width (mm)',p[joint.span],joint.minimum,joint.b-joint.a-2)}
-   ${number('wallOffset','From start (mm)',joint.left[joint.span],1,joint.b-joint.a-p[joint.span]-1)}</div>`:
+  <div class="fields">${number('openingSize','Width (mm)',p[joint.span],joint.minimum,joint.high-joint.low)}
+   ${number('wallOffset','From start (mm)',joint.left[joint.span],joint.low-joint.a,joint.high-joint.a-p[joint.span])}</div>`:
   `<section><div class="heading"><h3>${tr('Dimensions')}</h3><small>${mmUnit()}</small></div>
   <div class="fields">${number('w','Width',p.w,1)}${number('d','Depth',p.d,1)}${number('h','Height',p.h,1)}${number('y','Base level',p.y)}</div></section>`}
   ${!opening?'':`<section><h3>${tr('Opening')}</h3><div class="fields">${number('opening','Height (mm)',p.opening??(p.type==='window'?1550:2100),1)}
@@ -2425,6 +3188,14 @@ function inspector(p){
 }
 function bindInspector(p){
  const fixed=locked(p);
+ if(outlet(p))bindOutletFields(p);
+ action('covered',()=>{
+  const plates=coveredOutlets(p);
+  if(plates.length===1){selectPart(project.parts.indexOf(plates[0]));keepInView(plates[0])}
+  else if(plates.length){objectFilter='Outlets';objectQuery='';listScroll=0;selectTab('objects')}
+ });
+ action('socketWall',()=>{startOutlet();highlight(p)});
+ action('swapFurniture',()=>showCatalog(true));
  bindOpening(p);
  action('findSpace',()=>findSpace(p));
  action('gaps',()=>{showGaps=is3||!showGaps;if(is3)switchView(false);else update()});
@@ -2469,13 +3240,15 @@ function bindInspector(p){
   tint.oninput=()=>{if(!adjusting){remember();adjusting=true}else changed();setTint(parseInt(tint.value.slice(1),16))};
   tint.onchange=()=>{adjusting=false};
   for(const b of panel.querySelectorAll('[data-colour]'))b.onclick=()=>{remember();setTint(+b.dataset.colour)}
+  action('resetColour',()=>{const c=library[p.model][4];if(p.colour!==c){remember();setTint(c)}})
  }
  for(const k of ['x','z','y','w','d','h','angle','sill','opening'])if($(k)){
   const input=$(k);
   input.onchange=()=>{
    try{
     const n=value(k);if(n===p[k])return;
-    remember();p[k]=n;
+    if(p.type==='wall'&&!fitsMounted({...p,[k]:n}))throw Error('The outlets must fit within the wall.');
+    remember();p[k]=n;syncMounted(p);
     if(p.type==='floor'&&['w','d'].includes(k))project.areaEdited=true;
     if(isLoose(p)&&$('support'))$('support').innerHTML=surfaceField(p);
     checkPosition();draw()
@@ -2484,13 +3257,25 @@ function bindInspector(p){
  }
  checkPosition()
 }
+action('addOutlet',()=>startOutlet());
 function bindBuild(){
+ action('outlet',()=>startOutlet());
+ if(mode==='outlet'){
+  bindOutletFields();
+  action('endTool',()=>relocating>=0?selectPart(relocating):tool('pick'));return
+ }
  action('again',()=>tool(mode));action('endTool',()=>tool('pick'));
  action('applyScale',()=>{
   let len=value('known'),s=len/distance(...points),old=project.scale||s;
   if(!Number.isFinite(s)||s<=0)throw Error('Choose two different points.');
-  remember();
-  for(let p of project.parts){p.x*=s/old;p.z*=s/old;if(!furniture(p)){p.w*=s/old;p.d*=s/old}}
+  const scaled=project.parts.map(p=>{
+   const q={...p};
+   if(outlet(q)){q.offset*=s/old;return q}
+   q.x*=s/old;q.z*=s/old;if(!furniture(q)){q.w*=s/old;q.d*=s/old}
+   return q
+  });
+  resolveOutlets(scaled,true);
+  remember();project.parts=scaled;
   project.measures=project.measures.map(m=>m.map(a=>a.map(v=>v*s/old)));
   project.scale=s;project.reference={points,mm:len};tool('pick');fit()
  });
@@ -2553,9 +3338,11 @@ function setActive(id,on){
 function updateHint(){
  const touch=matchMedia('(pointer:coarse)').matches;
  const first=touch?'Swipe':'Drag',hints=mode==='scale'?[[ 'measure',points.length===2?'Enter a measured length':points.length?'Mark the other end':'Mark the start of a known length' ]]:
+  mode==='outlet'?[['outlet','Select a wall on the plan'],['close','Esc to cancel']]:
   measureMode()?[['measure',points.length===2?'Keep this dimension or measure again':points.length?'Choose the other endpoint':'Choose a starting point'],['close','Esc to finish']]:
   drawing()?[['pointer',['door','window'].includes(mode)?'Click a wall or draw an opening':mode==='wall'&&wallMethod==='line'?'Draw between two endpoints':'Mark opposite corners'],['close','Esc to cancel']]:
   batch&&mode==='pick'?[['multi',selectionCount(batch.size)],['move',ru?'Перетащите группу':first+' to move together'],['close','Esc to exit']]:
+  outlet(current())&&!locked(current())&&mode==='pick'?[['move',ru?'Тяните вдоль стены':first+' along the wall'],['swap','R to swap sides'],['keyboard','Arrow keys to nudge']]:
   current()&&wallJoint(current())&&mode==='pick'?[['move',ru?'Тяните вдоль стены':first+' along the wall'],['keyboard','Arrow keys to nudge']]:
   current()&&!locked(current())&&mode==='pick'?[['move',ru?'Тяните для перемещения':first+' to move'],['rotateRight','R to rotate'],[furniture(current())?'multi':'keyboard',furniture(current())?(touch?'Objects to select multiple':(apple?'⌘':'Ctrl')+(ru?' + клик — выбрать ещё':' + click to select more')):'Arrow keys to nudge']]:
   [['mouse',ru?(is3&&mode!=='pan'?'Тяните для вращения':'Тяните для сдвига'):first+' to '+(is3&&mode!=='pan'?'orbit':'pan')],['search',touch?'Pinch to zoom':'Scroll to zoom'],[is3?'hand':'pointer',is3?'Shift + drag to pan':'Click a part to edit']];
@@ -2565,6 +3352,7 @@ function updateHint(){
  if(note.hidden)return;
  const endpoint=tr(points.length?'Mark end':'Mark start');
  note.textContent=measureMode()&&points.length===2?formatMM(distance(...points))+(ru?' · Enter — закрепить':' · Enter to keep'):
+  mode==='outlet'?tr('Outlet')+' · '+outletSettings.sockets+'× · '+formatMM(outletSettings.height):
   mode==='scale'?tr('Scale')+' · '+tr(points.length?'Mark second point':'Mark first point'):
   measureMode()?tr('Measure')+' · '+endpoint:
   ['door','window'].includes(mode)&&!points.length?
@@ -2588,6 +3376,7 @@ function update(){
  $('exportGLB').disabled=!project.parts.some(visible);
  for(const b of $('tabs').children){setActive(b.id,b.id===tab);b.disabled=calibrating}
  $('sideFoot').hidden=!!p||!!batch||calibrating||editingPlan();
+ $('addOutlet').hidden=tab==='build';
  canvas.style.cursor=mode==='pan'||spaceDown?'grab':editingPlan()?'crosshair':'default';
  updateHint();
  if(panel.dataset.view==='objectspick')listScroll=panel.scrollTop;
@@ -2599,6 +3388,7 @@ function update(){
  if($('height'))$('height').onchange=()=>{
   try{
    const h=value('height');if(h===project.height)return;
+   if(project.parts.some(q=>q.type==='wall'&&q.h===project.height&&!fitsMounted({...q,h})))throw Error('The outlets must fit within the wall.');
    remember();for(const q of project.parts)if(level(q)===1&&q.h===project.height)q.h=h;
    project.height=h;if(is3)fit();update()
   }catch(e){say(e.message,true);$('height').value=decimal(project.height)}
@@ -2609,20 +3399,23 @@ function buildLayers(){
  const target=$('layerMenu');
  target.innerHTML='<h3>'+tr('Layers')+'</h3>'+(is3?choice('shortWalls','Cutaway walls',cut):'')+choice('loose','Furniture',!project.hideFurniture)+choice('fixtures','Fixtures',!project.hideFixtures)+
  choice('roomnames','Room labels',labelsOn)+choice('dimensions','Plan dimensions',showMeasures)+choice('gridlines','Plan grid',showGrid)+
+ choice('outlets','Outlets',!project.hideOutlets)+(is3?choice('outletPins','Outlet markers in 3D',showOutletPins):choice('outletLabels','Outlet heights',showOutletHeights))+
  (img?choice('reference','Plan image',showImage):'')+
  (project.parts.some(p=>p.hidden)?btn('unhide','Show all hidden parts','link'):'');
- for(const [id,key] of [['loose','hideFurniture'],['fixtures','hideFixtures']])$(id).onchange=e=>{
+ for(const [id,key] of [['loose','hideFurniture'],['fixtures','hideFixtures'],['outlets','hideOutlets']])$(id).onchange=e=>{
   remember();project[key]=!e.target.checked;
   if(current()&&!visible(current()))selected=-1;
   if(batch)for(const i of batch)if(!visible(project.parts[i]))batch.delete(i);
   update()
  };
  if($('shortWalls'))$('shortWalls').onchange=e=>{cut=e.target.checked;fit();update()};
+ if($('outletPins'))$('outletPins').onchange=e=>{showOutletPins=e.target.checked;draw()};
+ if($('outletLabels'))$('outletLabels').onchange=e=>{showOutletHeights=e.target.checked;draw()};
  $('roomnames').onchange=e=>{labelsOn=e.target.checked;update()};
  $('dimensions').onchange=e=>{showMeasures=e.target.checked;draw()};
  $('gridlines').onchange=e=>{showGrid=e.target.checked;draw()};
  if($('reference'))$('reference').onchange=e=>{showImage=e.target.checked;update()};
- action('unhide',()=>{remember();for(const p of project.parts)delete p.hidden;project.hideFurniture=project.hideFixtures=false;closePopup();update()})
+ action('unhide',()=>{remember();for(const p of project.parts)delete p.hidden;project.hideOutlets=project.hideFurniture=project.hideFixtures=false;closePopup();update()})
 }
 let popupTrigger=null;
 function closePopup(){
@@ -2688,12 +3481,15 @@ for(const d of document.querySelectorAll('dialog'))d.onpointerdown=e=>{
 };
 // Match picking to draw order. A rug added last must still lie under the sofa.
 function planOrder(){
- const rank=p=>p.type==='floor'?0:p.model==='rug'?1:furniture(p)?3:2;
+ const rank=p=>p.type==='floor'?0:rug(p)?1:outlet(p)?4:furniture(p)?3:2;
  return project.parts.map((p,i)=>({p,i})).filter(({p})=>!p.base&&visible(p))
   .sort((a,b)=>rank(a.p)-rank(b.p)||a.p.y-b.p.y)
 }
 // Editing in plan. All geometry is in millimetres, including pinned dimensions.
 function pick(x,y){
+ const hit=outletMarkers().map(m=>({i:m.i,dist:Math.min(distance([x,y],m.pin),distance([x,y],m.anchor))}))
+  .filter(m=>m.dist<14).sort((a,b)=>a.dist-b.dist)[0];
+ if(hit)return hit.i;
  if(is3)return (ids?.[Math.floor(y*ids.s)*ids.w+Math.floor(x*ids.s)]||0)-1;
  const [u,v]=world(x,y);
  for(const {p,i} of planOrder().reverse()){
@@ -2710,7 +3506,7 @@ function snapPoint(point,free,moving=null){
  if(!$('edges').checked)return result;
  const half=moving?halfExtents(moving):[0,0],limit=Math.min(110,7/zoom),best=[limit,limit],lines=[];
  for(const [i,p] of project.parts.entries()){
-  if(!visible(p)||p.base||p===moving||batch?.has(i))continue;
+  if(!visible(p)||p.base||outlet(p)||p===moving||batch?.has(i))continue;
   const extent=halfExtents(p),center=[p.x,p.z];
   for(let k=0;k<2;k++){
    const j=1-k;
@@ -2770,16 +3566,21 @@ function wallOpening(x,y,free){
  const a=world(x,y);
  const index=project.parts.findLastIndex(p=>p.type==='wall'&&visible(p)&&contains(p,...a,Math.min(90,5/zoom)));
  if(index<0)return null;
- const p=project.parts[index],horizontal=p.w>=p.d,span=Math.max(p.w,p.d),width=openingWidth[mode];
+ const p=project.parts[index],frame=wallFrame(p),horizontal=!frame.axis,span=frame.w,width=openingWidth[mode];
  if(locked(p))return {error:'Unlock this wall before adding an opening.'};
  if(span<width)return {error:ru?'Длина стены — '+formatMM(span)+'. Уменьшите ширину проёма.':'This wall is '+formatMM(span)+' long. Reduce the opening width.'};
- if(width<=Math.min(p.w,p.d))return {error:'Set the opening width larger than the wall thickness.'};
+ if(width<=frame.d)return {error:'Set the opening width larger than the wall thickness.'};
  const offset=localAxes(p,...a)[horizontal?0:1],left=-span/2,right=span/2;
  const start=clamp(gridRound(offset,gridStep(free))-width/2,left,right-width),end=start+width;
+ const plates=mountedOn(p);
+ if(plates.some(q=>q.offset+left+q.w/2>start+.001&&q.offset+left-q.w/2<end-.001)){
+  return {error:'Move the outlet before cutting an opening here.'}
+ }
  function section(l,r,type){
   const centre=(l+r)/2,[x,z]=fromAxes(p,horizontal?centre:0,horizontal?0:centre);
   const piece={...p,x,z,type,w:horizontal?r-l:p.w,d:horizontal?p.d:r-l};
-  delete piece.detected;
+  delete piece.detected;delete piece.wallID;delete piece.wallAxis;
+  if(type==='wall')piece.wallAxis=frame.axis;
   if(type!=='wall'){piece.name=labels[type];openingDetails(piece)}
   if(type==='door'){
    const delta=(Math.min(p.w,p.d)+width)/2;
@@ -2792,9 +3593,10 @@ function wallOpening(x,y,free){
  if(start-left>.01)fragments.push(section(left,start,'wall'));
  const insert=index+fragments.length,opening=section(start,end,mode);fragments.push(opening);
  if(right-end>.01)fragments.push(section(end,right,'wall'));
- return {index,insert,fragments,opening}
+ return {index,insert,fragments,opening,plates,axis:frame.axis,splitAt:start-left}
 }
 function clickAt(x,y,free=false,extend=false){
+ if(mode==='outlet'){placeOutlet(x,y,free);return}
  if(mode==='pick'){
   const i=pick(x,y),p=project.parts[i];
   if(batch||extend){if(i>=0)selectTogether(i);return}
@@ -2810,7 +3612,9 @@ function clickAt(x,y,free=false,extend=false){
   const split=wallOpening(x,y,free);
   if(split?.error){say(split.error,true);return}
   if(split){
-   remember();project.parts.splice(split.index,1,...split.fragments);selectPart(split.insert);
+   remember();
+   for(const q of split.plates)reattach(q,q.offset<split.splitAt?split.fragments[0]:split.fragments.at(-1),split.axis);
+   project.parts.splice(split.index,1,...split.fragments);selectPart(split.insert);
    if(Math.abs(zoom/fitZoom-1)<.001)fit();
    return
   }
@@ -2831,7 +3635,7 @@ function clickAt(x,y,free=false,extend=false){
  update()
 }
 function handles(p){
- if(!p||locked(p)||is3||mode!=='pick')return [];
+ if(!p||outlet(p)||locked(p)||is3||mode!=='pick')return [];
  const joint=wallJoint(p);
  if(joint)return [-1,1].map(s=>{
   const x=joint.axis?0:s,z=joint.axis?s:0;
@@ -2871,6 +3675,7 @@ function changeShape(p,origin,handle,x,y,free,ratio){
  if(p.type==='floor')project.areaEdited=true
 }
 function detect(){
+ if(project.parts.some(p=>p.detected&&mountedOn(p).length))throw Error('Move outlets off the detected walls before detecting again.');
  let min=value('minimum'),th=255-value('threshold'),c=document.createElement('canvas'),s=Math.min(1,1800/Math.max(img.width,img.height)),w=c.width=round(img.width*s),h=c.height=round(img.height*s),g=c.getContext('2d');
  g.fillStyle='white';g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);
  const raw=g.getImageData(0,0,w,h).data,mask=new Uint8Array(w*h),mm=project.scale/s;
@@ -2918,8 +3723,9 @@ function paint(exporting=false){
  if(is3)render3(exporting);else render2(exporting);
  if(mode!=='scale')annotations(exporting);
  if(!is3&&showMeasures&&mode!=='scale')for(const m of project.measures)dimension(m[0],m[1],true);
+ if(mode!=='scale'&&(!exporting||!is3))drawOutlets(exporting);
  if(exporting)return;
- if(!is3&&current()&&mode==='pick')selection(current());
+ if(!is3&&current()&&!outlet(current())&&mode==='pick')selection(current());
  if(!is3&&batch)for(const p of members())outline(p,'#08776b','#32a18a20');
  if(guides.length)drawGuides();
  if(editingPlan())drawDraft();
@@ -2938,7 +3744,8 @@ function tag(x,y,t,col='#12584e'){
  ctx.save();ctx.font='600 12px Arial,sans-serif';
  let w=ctx.measureText(t).width+18;x=clamp(x,w/2+4,W-w/2-4);y=clamp(y,14,H-14);
  ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x-w/2,y-12,w,24,7);ctx.fill();
- ctx.fillStyle='white';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y+.5);ctx.restore()
+ ctx.fillStyle='white';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y+.5);ctx.restore();
+ return {x,y,w}
 }
 function dimension(u,v,pinned=false){
  const a=screen(...u),b=screen(...v),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
@@ -2968,7 +3775,108 @@ function drawGuides(){
  }
  ctx.restore()
 }
+// Maintain a screen-size target for the small faceplate at room-scale zoom.
+// Both drawing and picking use the same staggered markers.
+function outletMarker(p,i,others){
+ const anchor=screen(p.x,p.z,outletHeight(p));
+ const normal=screen(...fromAxes(p,0,100),outletHeight(p)),len=distance(anchor,normal)||1;
+ const nx=(normal[0]-anchor[0])/len,nz=(normal[1]-anchor[1])/len;
+ const dx=is3?nx*.45:nx,dy=is3?-1:nz;
+ if(is3)anchor[1]-=Math.max(0,zoom*p.h*Math.cos(pitch)/2-3);
+ let pin;
+ for(let n=0;n<6;n++){
+  const gap=(is3?21:17)+n*26;
+  pin=[anchor[0]+dx*gap,anchor[1]+dy*gap];
+  if(anchor[0]>=0&&anchor[0]<W&&anchor[1]>=0&&anchor[1]<H){
+   pin[0]=clamp(pin[0],14,W-18);pin[1]=clamp(pin[1],18,H-14)
+  }
+  if(!others.some(q=>distance(q.pin,pin)<25))break
+ }
+ return {p,i,pin,anchor}
+}
+function outletMarkers(){
+ const markers=[];
+ if(!project.hideOutlets)for(const [i,p] of project.parts.entries()){
+  if(!outlet(p)||!visible(p)||is3&&!showOutletPins&&selected!==i)continue;
+  markers.push(outletMarker(p,i,markers))
+ }
+ return markers
+}
+function drawPlateMarker({p,pin,anchor},active,warning){
+ const [x,y]=pin;
+ if(x<-30||x>W+30||y<-30||y>H+30)return;
+ const colour=warning?'#b64125':active?'#087568':'#b05a21';
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+ ctx.strokeStyle='#fff';ctx.lineWidth=4;line(anchor,pin);
+ ctx.strokeStyle=colour;ctx.lineWidth=1.8;line(anchor,pin);
+ ctx.fillStyle=colour;ctx.beginPath();ctx.arc(...anchor,2.4,0,Math.PI*2);ctx.fill();
+ if(active){ctx.beginPath();ctx.arc(x,y,15,0,Math.PI*2);ctx.fillStyle=colour+'38';ctx.fill()}
+ ctx.fillStyle=active?colour:'#fffaf3';ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.fillStyle=ctx.strokeStyle=active?'white':colour;
+ for(const d of [-3.6,3.6]){ctx.beginPath();ctx.arc(x+d,y,1.5,0,Math.PI*2);ctx.fill()}
+ ctx.lineWidth=1.6;
+ for(const d of [-1,1])line([x-1.6,y+d*6],[x+1.6,y+d*6]);
+ if(p.sockets>1){
+  ctx.fillStyle=colour;ctx.strokeStyle='white';ctx.lineWidth=1.1;
+  const bx=x+9,by=y-8;
+  ctx.beginPath();ctx.arc(bx,by,6.6,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.font='bold 10px Arial,sans-serif';ctx.fillStyle='white';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(p.sockets,bx,by+.3)
+ }
+ ctx.restore();return colour
+}
+function outletDimensions(p,w,occupied){
+ const f=wallFrame(w),edge=p.side*f.d/2;
+ const a=screen(...fromAxes(f,-f.w/2,edge)),b=screen(...fromAxes(f,f.w/2,edge));
+ const c=screen(...fromAxes(f,p.offset-f.w/2,edge));
+ const angle=f.angle*rad,dx=p.side*Math.sin(angle),dy=-p.side*Math.cos(angle);
+ const step=(point,n)=>[point[0]+dx*n,point[1]+dy*n];
+ ctx.save();ctx.lineWidth=2;ctx.strokeStyle='#0a8476';line(a,b);
+ for(const q of [a,b,c])line(step(q,-5),step(q,6));
+ for(const [q,dist,label] of [[a,p.offset,'Start'],[b,f.w-p.offset,'End']]){
+  const len=distance(q,c);
+  if(len<65)continue;
+  const text=(len>175?tr(label)+' · ':'')+formatMM(dist);
+  const [x,y]=step([(q[0]+c[0])/2,(q[1]+c[1])/2],16);
+  if(x>0&&x<W&&y>0&&y<H)occupied.push(tag(x,y,text))
+ }
+ ctx.restore()
+}
+// In a dense plan, try both sides and then above or below the symbol.
+// Always give the selected plate first choice of space.
+function labelOutlet({p,pin,anchor},colour,active,occupied){
+ const [x,y]=pin,t=formatMM(outletHeight(p));
+ ctx.save();ctx.font='600 12px Arial,sans-serif';
+ const w=ctx.measureText(t).width+18;ctx.restore();
+ const dx=(x<anchor[0]-2?-1:1)*(w/2+21),dy=(y<anchor[1]?-1:1)*32;
+ for(const [a,b] of [[dx,0],[-dx,0],[0,dy],[0,-dy],[dx,dy],[-dx,dy],[dx,-dy],[-dx,-dy]]){
+  const u=x+a,v=y+b;
+  if(u-w/2<4||u+w/2>W-4||v<14||v>H-14)continue;
+  if(occupied.some(q=>Math.abs(u-q.x)<(w+q.w)/2+4&&Math.abs(v-q.y)<28))continue;
+  occupied.push(tag(u,v,t,colour));return
+ }
+ if(active)occupied.push(tag(x+dx,y,t,colour))
+}
+function drawOutlets(exporting){
+ const markers=outletMarkers();
+ const preview=!exporting&&mode==='outlet'?ghost?.socket:null;
+ if(preview?.p)markers.push(outletMarker(preview.p,-2,markers));
+ const occupied=markers.map(m=>({x:m.pin[0],y:m.pin[1],w:31})),labels=[];
+ for(const m of markers){
+  const ghosted=m.i===-2,active=!exporting&&(m.i===selected||ghosted);
+  if(active&&!is3)outletDimensions(m.p,ghosted?preview.w:outletWall(m.p),occupied);
+  const warning=ghosted?preview.error:active?socketBlockers(m.p).length:
+   !exporting&&current()&&furniture(current())&&collision(outletProbe(m.p),current());
+  const colour=drawPlateMarker(m,active,warning);
+  if(colour&&(active||!is3&&showOutletHeights)){
+   const label={m,colour,active};
+   if(active)labels.unshift(label);else labels.push(label)
+  }
+ }
+ for(const {m,colour,active} of labels)labelOutlet(m,colour,active,occupied)
+}
 function drawDraft(){
+ if(mode==='outlet')return;
  if(ghost?.opening){
   outline(ghost.opening,'#007967','#b1f1d8d9');
   const [x,y]=screen(ghost.opening.x,ghost.opening.z);
@@ -2998,7 +3906,7 @@ function drawDraft(){
 }
 function clearances(p){
  const result=[],c=Math.cos(p.angle*rad),s=Math.sin(p.angle*rad);
- const obstacles=project.parts.filter(o=>o!==p&&o.type!=='floor'&&o.model!=='rug'&&visible(o)&&p.y<o.y+o.h&&o.y<p.y+p.h);
+ const obstacles=project.parts.filter(o=>o!==p&&o.type!=='floor'&&!outlet(o)&&!rug(o)&&visible(o)&&p.y<o.y+o.h&&o.y<p.y+p.h);
  for(const [dx,dz,half] of [[c,s,p.w/2],[-c,-s,p.w/2],[-s,c,p.d/2],[s,-c,p.d/2]]){
   const start=[p.x+dx*half,p.z+dz*half];
   let gap=Infinity;
@@ -3103,7 +4011,10 @@ function render2(exporting){
   const [x,y]=screen(p.x,p.z),w=p.w*zoom,d=p.d*zoom;
   ctx.save();ctx.translate(x,y);ctx.rotate(p.angle*rad);
   ctx.strokeStyle='#405652';ctx.lineWidth=1;
-  if(p.model)floorSymbol(p);
+  if(outlet(p)){
+   ctx.fillStyle=hex(p.colour);ctx.strokeStyle='#ac5928';
+   ctx.fillRect(-w/2,-d/2,w,d);ctx.strokeRect(-w/2,-d/2,w,d)
+  }else if(p.model)floorSymbol(p);
   else{
    if(p.type==='floor'){
     ctx.fillStyle=focus?.floors.includes(p)?'#c2e6d6':p.finish==='slate'?'#dce9ec':p.finish==='stone'?'#e7e1d7':'#f3e5cf';
@@ -3131,8 +4042,45 @@ function render2(exporting){
  }
 }
 // Plan coordinates are millimetres. Y is up. Each triangle retains its owning part.
+// The front of a mounted plate always points along its own positive Z axis.
+function outletGeometry(p,transform,emit,coarse){
+ const graphite=p.colour===0x4c5051,edge=graphite?0x303636:p.colour===0xd7c5aa?0xa38f76:0xc2c3bd;
+ const inset=graphite?0x404547:p.colour===0xd7c5aa?0xc7b394:0xe6e5df;
+ const mid=p.h/2;
+ function face(x,y,z,w,h,depth,r,colour,steps=4){
+  const back=transform(x,y,z),front=transform(x,y,z+depth),loop=[];
+  for(let i=0;i<4;i++){
+   const u=x+(i===0||i===3?1:-1)*(w/2-r),v=y+(i<2?1:-1)*(h/2-r);
+   for(let j=0;j<steps+(w>2*r?1:0);j++){
+    const t=(i+j/steps)*Math.PI/2,a=u+r*Math.cos(t),b=v+r*Math.sin(t);
+    loop.push([transform(a,b,z),transform(a,b,z+depth)])
+   }
+  }
+  for(let i=0;i<loop.length;i++){
+   const [a,d]=loop[i],[b,c]=loop[(i+1)%loop.length];
+   emit(back,b,a,colour);emit(front,d,c,colour);emit(a,b,c,colour);emit(a,c,d,colour)
+  }
+ }
+ // At room scale the pin is clearer than subpixel plug holes during orbit.
+ if(coarse){
+  face(0,mid,-p.d/2,p.w,p.h,p.d,8,p.colour,1);return
+ }
+ face(0,mid,-p.d/2,p.w,p.h,11,8,p.colour);
+ for(let i=0;i<p.sockets;i++){
+  const x=(i-(p.sockets-1)/2)*71;
+  face(x,mid,3,56,56,1,28,edge,6);
+  face(x,mid,4,52,52,1,26,p.colour,6);
+  face(x,mid,5,45,45,1,22.5,edge,6);
+  face(x,mid,6,40,40,1,20,inset,6);
+  for(const sign of [-1,1]){
+   face(x+sign*9.5,mid,7,6,6,1,3,0x191d1f,3);
+   face(x,mid+sign*18,7,9,4,1,1,0x797974,1)
+  }
+ }
+}
 function geometry(p,preview,emit){
  const c=Math.cos(p.angle*rad),s=Math.sin(p.angle*rad),transform=(x,y,z)=>[p.x+x*c-z*s,y+p.y,p.z+x*s+z*c];
+ if(outlet(p)){outletGeometry(p,transform,emit,preview&&coarsePlate(p));return}
  if(p.model&&Object.hasOwn(library,p.model)){furnitureGeometry(p,transform,emit,preview);return}
  if(p.type==='mesh'){
   const asset=project.assets[p.asset],v=asset.data;
@@ -3140,7 +4088,7 @@ function geometry(p,preview,emit){
   for(let i=0;i<v.length;i+=10)emit(vertex(i),vertex(i+3),vertex(i+6),v[i+9]);
   return
  }
- const w=p.w,d=p.d,h=p.h,cap=preview&&cut&&level(p)===1?Math.min(h,p.cutAt??1180):h;
+ const w=p.w,d=p.d,h=p.h,cap=preview?displayedHeight(p):h;
  function block(x,y,z,a,b,e,colour,top=colour){
   b=Math.min(b,cap-y);if(b<=0||a<=0||e<=0)return;
   const q=[];for(let i=0;i<8;i++)q.push(transform(x+(i&1?a/2:-a/2),y+(i&2?b:0),z+(i&4?e/2:-e/2)));
@@ -3239,7 +4187,7 @@ function geometry(p,preview,emit){
 let lightKey='',lightMap;
 const lightSize=468;
 function floorLight(){
- const obstacles=project.parts.filter(p=>visible(p)&&p.model!=='rug'&&p.type!=='floor'&&p.type!=='door'&&p.y<250);
+ const obstacles=project.parts.filter(p=>visible(p)&&!outlet(p)&&!rug(p)&&p.type!=='floor'&&p.type!=='door'&&p.y<250);
  let key=JSON.stringify(obstacles.map(p=>[p.x,p.z,p.w,p.d,p.h,p.angle,p.type]));
  if(key===lightKey&&lightMap)return;
  lightKey=key;lightMap=new Float32Array(lightSize*lightSize);lightMap.fill(1);
@@ -3276,6 +4224,7 @@ function floorLight(){
 
 let depth,buffer,wheelTimer=0;
 const movingCamera=()=>!!(drag||pinch||wheelTimer);
+const coarsePlate=p=>movingCamera()&&p.h*zoom<26;
 // Parts usually keep the same geometry for the entire orbit. Keep both levels
 // of detail while a part is live. Meshes already store their triangles.
 const meshCache=new WeakMap();
@@ -3284,7 +4233,7 @@ function cachedGeometry(p,emit){
  const key=[p.model,p.kind,p.type,p.x,p.z,p.y,p.w,p.d,p.h,p.angle,p.finish,p.colour,p.base].join('/');
  let entry=meshCache.get(p);
  if(!entry||entry.key!==key){entry={key};meshCache.set(p,entry)}
- const detail=p.model&&movingCamera()?'coarse':'fine';
+ const detail=p.model&&movingCamera()||outlet(p)&&coarsePlate(p)?'coarse':'fine';
  if(!entry[detail]){
   const faces=[];
   geometry(p,true,(a,b,c,col)=>faces.push({a,b,c,col,n:normal(a,b,c)}));
@@ -3510,7 +4459,7 @@ function dragStart(e,x,y){
  const i=handle?selected:mode==='pick'?pick(x,y):-1,p=project.parts[i];
  const pan=spaceDown||mode==='pan'||e.button!==0||e.shiftKey&&!handle;
  const joint=i===selected?wallJoint(p):null;
- const item=!pan&&p&&!locked(p)&&(batch?batch.has(i):furniture(p)||(!is3||joint)&&i===selected);
+ const item=!pan&&p&&!locked(p)&&(batch?batch.has(i):furniture(p)||outlet(p)||(!is3||joint)&&i===selected);
  drag={id:e.pointerId,x,y,ox,oy,yaw,pitch,pivot:world(W/2,H/2),i,pan,handle,moving:false,
   item:item?{...p}:null,joint,extend:e.ctrlKey||e.metaKey,drawing:!pan&&editingPlan(),points:points.slice()}
 }
@@ -3537,6 +4486,11 @@ canvas.onpointerdown=e=>{
  if(!drag)dragStart(e,x,y)
 };
 function hoverAt(x,y,free){
+ if(mode==='outlet'){
+  const socket=outletAt(x,y,free);
+  ghost={socket};canvas.style.cursor=spaceDown?'grab':socket.error&&socket.p?'not-allowed':'crosshair';
+  draw();return
+ }
  if(editingPlan()){
   const opening=!points.length&&['window','door'].includes(mode)?wallOpening(x,y,free)?.opening:null;
   if(points.length===1||opening||ghost){
@@ -3547,14 +4501,19 @@ function hoverAt(x,y,free){
  const h=mode==='pick'&&hitHandle(x,y,false);
  const i=pick(x,y),p=project.parts[i];
  canvas.style.cursor=mode==='pan'||spaceDown?'grab':h?h.cursor:
-  p&&!locked(p)&&(furniture(p)||i===selected&&!is3)?'move':p?'pointer':is3?'grab':'default'
+  p&&!locked(p)&&(furniture(p)||outlet(p)||i===selected&&!is3)?'move':p?'pointer':is3?'grab':'default'
 }
 function refreshInspector(p){
  if(!p||panel.dataset.view!=='item'+selected)return;
+ if(outlet(p)&&$('outletStart')){
+  showOutletHeight(outletHeight(p));
+  $('outletStart').value=decimal(p.offset);
+  $('outletEnd').value=decimal(wallFrame(outletWall(p)).w-p.offset)
+ }
  const joint=wallJoint(p);
  if(joint&&$('openingSize')){
   $('openingSize').value=decimal(p[joint.span]);$('wallOffset').value=decimal(joint.left[joint.span]);
-  $('wallOffset').dataset.max=joint.b-joint.a-p[joint.span]-1
+  $('wallOffset').dataset.max=joint.high-joint.a-p[joint.span]
  }
  for(const k of ['x','z','angle','w','d'])if($(k))$(k).value=decimal(p[k]);
  checkPosition()
@@ -3575,7 +4534,7 @@ canvas.onpointermove=e=>{
  if(!drag.moving&&Math.hypot(dx,dy)<(e.pointerType==='touch'?7:4))return;
  if(!drag.moving){
   if(drag.item){pendingEdit=snapshot();if(!batch)selected=drag.i}
-  if(drag.drawing&&points.length!==1){
+  if(drag.drawing&&mode!=='outlet'&&points.length!==1){
    points=[];const a=drawPoint(drag.x,drag.y,e.altKey);
    if(mode==='scale'&&(a[0]<0||a[1]<0||a[0]>img.width||a[1]>img.height))drag.drawing=false;
    else points=[a]
@@ -3584,7 +4543,10 @@ canvas.onpointermove=e=>{
  }
  if(drag.item){
   const p=project.parts[drag.i];
-  if(drag.joint){
+  if(outlet(p)){
+   const [u,v]=world(x,y),[a,b]=world(drag.x,drag.y);
+   shiftOutlet(p,u-a,v-b,e.altKey,drag.item)
+  }else if(drag.joint){
    const [u,v]=world(x,y),[a,b]=world(drag.x,drag.y);
    dragOpening(p,drag.joint,drag.handle,drag.handle?[u,v]:[drag.item.x+u-a,drag.item.z+v-b],e.altKey)
   }else if(drag.handle)changeShape(p,drag.item,drag.handle,x,y,e.altKey,e.shiftKey);
@@ -3596,8 +4558,12 @@ canvas.onpointermove=e=>{
     other.x=before.x+p.x-drag.item.x;other.z=before.z+p.z-drag.item.z
    }
   }
+  if(p.type==='wall'){
+   if(!fitsMounted(p))Object.assign(p,drag.item);
+   syncMounted(p)
+  }
   refreshInspector(p)
- }else if(drag.drawing)ghost={point:drawPoint(x,y,e.altKey)};
+ }else if(drag.drawing)ghost=mode==='outlet'?{socket:outletAt(x,y,e.altKey)}:{point:drawPoint(x,y,e.altKey)};
  else if(!is3||drag.pan){ox=drag.ox+dx;oy=drag.oy+dy}
  else{
   yaw=drag.yaw-dx*.008;pitch=clamp(drag.pitch+dy*.006,.18,Math.PI/2);
@@ -3630,7 +4596,7 @@ const shortcutRows=[
  ['Save JSON','Ctrl S'],['Open project','Ctrl O'],['Undo','Ctrl Z'],['Redo','Ctrl Shift Z'],['Duplicate','Ctrl D'],['Select multiple','Ctrl Click'],
  ['Delete','Del'],['Rotate 90°','R'],['Rotate −90°','Shift R'],['Nudge 10 mm','Arrows'],['Nudge 100 mm','Shift Arrows'],
  ['Select','V'],['Pan','H'],['Add furniture','A'],['Measure','M'],['Keep dimension','Enter'],
- ['Wall tool','W'],['2D or 3D','2 3'],['Cutaway','C'],['Fit view','F'],['Zoom','− +'],['Toggle snap','S'],['Cancel','Esc']
+ ['Wall tool','W'],['Add outlet','E'],['2D or 3D','2 3'],['Cutaway','C'],['Fit view','F'],['Zoom','− +'],['Toggle snap','S'],['Cancel','Esc']
 ];
 const apple=/Mac|iPhone|iPad/.test(navigator.platform);
 function renderKeys(){
@@ -3672,6 +4638,7 @@ window.addEventListener('keydown',e=>{
  if(e.altKey)return;
  if(key==='escape'){
   if(mode==='scale'&&!project.scale){tool('scale');return}
+  if(mode==='outlet'&&relocating>=0){selectPart(relocating);return}
   selected=-1;focused=null;batch=null;tool('pick');return
  }
  if(key==='?'&&!e.repeat){$('help').click();return}
@@ -3684,15 +4651,16 @@ window.addEventListener('keydown',e=>{
   const step=e.shiftKey?100:10;
   for(const p of batch?members():[q]){
    const dx=step*((key==='arrowright')-(key==='arrowleft')),dz=step*((key==='arrowdown')-(key==='arrowup')),joint=wallJoint(p);
-   if(joint)slideOpening(p,joint,localAxes(p,p.x+dx,p.z+dz)[joint.axis],p[joint.span]);
-   else{p.x+=dx;p.z+=dz}
+   if(outlet(p))shiftOutlet(p,dx,dz,true,p,false);
+   else if(joint)slideOpening(p,joint,localAxes(p,p.x+dx,p.z+dz)[joint.axis],p[joint.span]);
+   else{p.x+=dx;p.z+=dz;syncMounted(p)}
   }
   refreshInspector(q);
   if(q&&isLoose(q)&&$('support'))$('support').innerHTML=surfaceField(q);
   draw();return
  }
  if(e.repeat)return;
- const actions={v:()=>tool('pick'),h:()=>tool('pan'),s:()=>$('snap').click(),a:showCatalog,m:()=>tool('measure'),w:()=>tool('wall'),
+ const actions={v:()=>tool('pick'),h:()=>tool('pan'),s:()=>$('snap').click(),a:showCatalog,e:()=>startOutlet(),m:()=>tool('measure'),w:()=>tool('wall'),
   '2':()=>switchView(false),'3':()=>switchView(true),c:()=>{if(is3)$('cut').click()},r:()=>turn(e.shiftKey?-90:90),delete:remove,backspace:remove};
  if(key==='enter'&&measureMode()&&points.length===2){e.preventDefault();pinMeasurement()}
  else if(Object.hasOwn(actions,key)){e.preventDefault();actions[key]()}
@@ -3739,6 +4707,7 @@ function validate(p,draft=false){
   if(q.room!=null&&(!Number.isInteger(q.room)||q.room<0))invalid();
   if(q.sign!=null&&q.sign!==1&&q.sign!==-1)q.sign=1
  }
+ resolveOutlets(p.parts);
  p.measures??=[];
  if(!Array.isArray(p.measures)||!p.measures.every(m=>Array.isArray(m)&&m.length===2&&m.every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite))))invalid();
  if(p.rooms!=null&&(!Array.isArray(p.rooms)||p.rooms.some(r=>!r||typeof r.name!=='string'||r.span!=null&&typeof r.span!=='string')))invalid();
