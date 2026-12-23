@@ -1,0 +1,5 @@
+# Serve index.html from the root of the publishing branch on GitHub Pages.
+# Keep working files, saved projects and exports out of Git.
+/*
+!/.gitignore
+!/index.html
